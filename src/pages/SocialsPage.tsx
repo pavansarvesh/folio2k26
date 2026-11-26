@@ -2,7 +2,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 const SOCIAL = {
-	gmail: "pavansarvesh31@gmail.com",
+	gmail: "pavansarveshr@gmail.com",
 	github: "https://github.com/pavansarvesh",
 	linkedin: "https://www.linkedin.com/in/pavansarvesh/",
 	// Optional: add your invite/profile URL to show Discord.
