@@ -54,7 +54,7 @@ export const projects: Project[] = [
 		},
 		tech: ["Astro", "Tailwind CSS", "PostCSS", "TypeScript", "Git"],
 		links: {
-			demo: "https://join.bi0sblr.in/",
+			demo: "https://join-bi0sblr-in-psi.vercel.app/",
 			github: "",
 		},
 		featured: true,
@@ -167,7 +167,7 @@ export const projects: Project[] = [
 		links: {
 			demo: "https://bi0sdev-site.vercel.app/",
 		},
-		featured: false,
+		featured: true,
 	},
 	{
 		slug: "freshness-detector-and-quantity-counter",
