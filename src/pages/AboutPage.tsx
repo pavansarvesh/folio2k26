@@ -109,7 +109,8 @@ export default function AboutPage() {
 				<header id='introduction' className='scroll-mt-24'>
 					<div className='flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4'>
 						<p className='font-code text-fine-print uppercase tracking-wide text-ink-muted-48'>
-							About <span className='px-2 text-primary'>/</span> A little context
+							About <span className='px-2 text-primary'>/</span> A little
+							context
 						</p>
 						<p className='text-caption text-ink-muted-48'>Bengaluru, India</p>
 					</div>
@@ -121,12 +122,14 @@ export default function AboutPage() {
 						</h1>
 
 						<div className='flex flex-col justify-end lg:col-span-4 lg:col-start-9'>
-							<p className='text-caption-strong text-primary'>The short version</p>
+							<p className='text-caption-strong text-primary'>
+								The short version
+							</p>
 							<p className='mt-3 text-body-base leading-relaxed text-ink-muted-80'>
-								I study Electronics and Computer Engineering at Amrita
-								Vishwa Vidyapeetham in Bengaluru. Alongside that, I build
-								backend systems, APIs, data models, and smart contracts—and
-								enjoy bringing all the pieces together into complete products.
+								I study Electronics and Computer Engineering at Amrita Vishwa
+								Vidyapeetham in Bengaluru. Alongside that, I build backend
+								systems, APIs, data models, and smart contracts—and enjoy
+								bringing all the pieces together into complete products.
 							</p>
 							<div className='mt-6 flex flex-wrap gap-x-6 gap-y-3 text-body-base'>
 								<Link
@@ -136,7 +139,7 @@ export default function AboutPage() {
 									Explore my work <span aria-hidden='true'>↗</span>
 								</Link>
 								<a
-									href='mailto:pavansarveshr@gmail.com'
+									href='/contacts'
 									className='text-ink-muted-80 transition-colors hover:text-primary'
 								>
 									Get in touch <span aria-hidden='true'>↗</span>

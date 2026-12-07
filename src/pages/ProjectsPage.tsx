@@ -160,10 +160,7 @@ export default function ProjectsPage() {
 						</div>
 					</div>
 
-					<nav
-						className='py-6'
-						aria-label='Jump to a project'
-					>
+					<nav className='py-6' aria-label='Jump to a project'>
 						<p className='mb-3 font-code text-fine-print uppercase tracking-wide text-ink-muted-48'>
 							Jump to a project
 						</p>
@@ -191,7 +188,8 @@ export default function ProjectsPage() {
 					<div className='flex flex-col gap-3 border-t border-hairline pt-8 sm:flex-row sm:items-end sm:justify-between'>
 						<div>
 							<p className='text-caption-strong text-primary'>
-								Featured work <span className='ml-2 font-code text-caption'>
+								Featured work{" "}
+								<span className='ml-2 font-code text-caption'>
 									{featuredProjects.length.toString().padStart(2, "0")}
 								</span>
 							</p>
@@ -253,7 +251,7 @@ export default function ProjectsPage() {
 							</p>
 						</div>
 						<a
-							href='mailto:pavansarveshr@gmail.com'
+							href='/contacts'
 							className='inline-flex w-fit shrink-0 items-center gap-2 rounded-pill bg-primary px-5 py-3 text-body-base text-on-primary transition-colors hover:bg-primary-focus active:scale-95'
 						>
 							Get in touch <span aria-hidden='true'>↗</span>

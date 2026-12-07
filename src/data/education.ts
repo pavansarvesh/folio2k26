@@ -14,7 +14,7 @@ export const education: Education[] = [
 		institute: "Amrita Vishwa Vidyapeetham",
 		location: "Bengaluru, Karnataka",
 		startDate: "Sept 2023",
-		endDate: "Nov 2027",
+		endDate: "Present",
 	},
 	{
 		slug: "the-psbb-millennium-school",

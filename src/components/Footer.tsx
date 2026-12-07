@@ -26,7 +26,7 @@ export default function Footer() {
 						<ul className='mt-2'>
 							<li>
 								<Link to='/projects' className={footerLink}>
-									Work
+									Projects
 								</Link>
 							</li>
 							<li>

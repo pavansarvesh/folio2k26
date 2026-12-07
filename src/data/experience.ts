@@ -16,7 +16,7 @@ export const experiences: Experience[] = [
 		location: "Bengaluru, Karnataka",
 		description: "Heading bi0s Cybersecurity Meetups",
 		startDate: "Jul 2025",
-		endDate: "Present",
+		endDate: "Sept 2026",
 	},
 	{
 		slug: "development-team-lead",
@@ -25,7 +25,7 @@ export const experiences: Experience[] = [
 		location: "Bengaluru, Karnataka",
 		description: "Leading Bi0s-dev the infra team of bi0s-Bangalore",
 		startDate: "Jul 2025",
-		endDate: "Present",
+		endDate: "Aug 2026",
 	},
 	{
 		slug: "fullstack-developer",
