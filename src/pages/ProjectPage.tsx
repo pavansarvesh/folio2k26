@@ -2,12 +2,25 @@ import { Link, useParams } from "react-router-dom";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import TableOfContents from "../components/TableOfContents";
+import CasePreview from "../components/CasePreview";
+import {
+	projectCaseNumber,
+	projectFocus,
+	projectRole,
+} from "../lib/projectMeta";
 import { projects } from "../data/projects";
 
 export default function ProjectPage() {
 	const { slug } = useParams();
 
-	const project = projects.find((p) => p.slug === slug);
+	const projectIndex = projects.findIndex((p) => p.slug === slug);
+	const project = projectIndex >= 0 ? projects[projectIndex] : undefined;
+	const previousProject = projectIndex > 0 ? projects[projectIndex - 1] : null;
+	const nextProject =
+		projectIndex >= 0 && projectIndex < projects.length - 1
+			? projects[projectIndex + 1]
+			: null;
+
 	const description = project?.description?.trim();
 	const caseStudy = project?.caseStudy;
 	const summary =
@@ -46,248 +59,293 @@ export default function ProjectPage() {
 
 	if (!project) {
 		return (
-			<div
-				id='top'
-				className='relative min-h-screen overflow-hidden bg-neutral-950 text-white'
-			>
+			<div id='top' className='min-h-screen bg-canvas text-ink'>
 				<Navbar />
 
-				<main className='relative mx-auto max-w-400 px-8 pb-16 pt-32 lg:px-16'>
-					<div className='inline-flex items-center gap-4 font-["JetBrains_Mono",monospace] text-xs tracking-[0.3em] text-[#ff8c42]'>
-						<span className='h-0.5 w-12 bg-[#ff8c42]' />
-						<span>PROJECT</span>
-					</div>
-
-					<h1 className='bbh-bartle-regular mt-6 text-5xl font-medium leading-[1.02] tracking-tight text-white sm:text-6xl'>
+				<main className='mx-auto w-full max-w-shell px-6 pb-20 pt-28 sm:pt-32 lg:px-12'>
+					<p className='text-caption-strong text-primary'>Project</p>
+					<h1 className='mt-3 font-display-md text-display-md text-ink sm:text-display-lg'>
 						Project not found
 					</h1>
-
-					<p className='mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg'>
+					<p className='mt-5 max-w-copy text-body-base text-ink-muted-80'>
 						This project doesn’t exist (or the link is wrong).
 					</p>
 
-					<div className='mt-10 flex flex-wrap items-center gap-3'>
+					<div className='mt-8 flex flex-wrap items-center gap-3'>
 						<Link
 							to='/projects'
-							className='inline-flex items-center justify-center rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800'
+							className='inline-flex items-center justify-center rounded-pill bg-primary px-6 py-3 text-body-base text-on-primary transition-colors hover:bg-primary-focus active:scale-95'
 						>
-							Back to projects
+							Back to work
 						</Link>
 						<Link
 							to='/'
-							className='inline-flex items-center justify-center rounded-full bg-[#ff8c42] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#ff8c42]'
+							className='inline-flex items-center justify-center rounded-pill border border-primary px-6 py-3 text-body-base text-primary transition-colors hover:bg-primary hover:text-on-primary active:scale-95'
 						>
 							Go home
 						</Link>
 					</div>
 				</main>
 
-				<div className='relative'>
-					<Footer />
-				</div>
+				<Footer />
 			</div>
 		);
 	}
 
 	return (
-		<div
-			id='top'
-			className='relative min-h-screen overflow-hidden bg-neutral-950 text-white'
-		>
+		<div id='top' className='min-h-screen bg-canvas text-ink'>
 			<Navbar />
 
-			<main className='relative'>
-				<header className='mx-auto max-w-400 px-8 pb-8 pt-32 lg:px-16'>
-					<div className='flex flex-col gap-6'>
-						<div className='flex items-center justify-between gap-4'>
-							<Link
-								to='/projects'
-								className='text-xs tracking-widest text-white/70 hover:text-[#ff8c42]'
-							>
-								← BACK TO PROJECTS
-							</Link>
+			<main>
+				<header className='mx-auto w-full max-w-shell px-6 pb-10 pt-28 sm:pt-32 lg:px-12'>
+					<Link
+						to='/projects'
+						className='text-caption text-primary transition-colors hover:text-primary-focus'
+					>
+						← All work
+					</Link>
+
+					<p className='mt-6 font-code text-caption uppercase tracking-wide text-primary'>
+						{projectCaseNumber(projectIndex)}
+						<span className='ml-3 text-ink-muted-48'>
+							/ {project.category}
+						</span>
+					</p>
+					<h1 className='mt-3 max-w-4xl font-display-md text-display-md text-ink sm:text-display-lg'>
+						{project.title}
+					</h1>
+					<p className='mt-3 max-w-2xl font-lead-airy text-lead-airy text-ink-muted-80 sm:text-lead'>
+						{project.tagline}
+					</p>
+					<p className='mt-5 max-w-2xl text-body-base text-ink-muted-80'>
+						{summary}
+					</p>
+
+					{linkEntries.length ? (
+						<div className='mt-5 flex flex-wrap items-center gap-5 text-caption'>
+							{linkEntries.map(([kind, href]) => {
+								const label =
+									kind === "github"
+										? "GitHub"
+										: kind === "demo"
+											? "Live demo"
+											: "Case study";
+								const isInternal = Boolean(href && href.startsWith("/"));
+
+								if (!href) return null;
+								return isInternal ? (
+									<Link
+										key={kind}
+										to={href}
+										className='text-primary transition-colors hover:text-primary-focus'
+									>
+										{label}
+									</Link>
+								) : (
+									<a
+										key={kind}
+										href={href}
+										target='_blank'
+										rel='noreferrer'
+										className='text-primary transition-colors hover:text-primary-focus'
+									>
+										{label}
+									</a>
+								);
+							})}
 						</div>
+					) : null}
 
-						<div className='inline-flex items-center gap-4 font-["JetBrains_Mono",monospace] text-xs tracking-[0.3em] text-[#ff8c42]'>
-							<span className='h-0.5 w-12 bg-[#ff8c42]' />
-							<span className='text-[#ff8c42]/80'>PROJECT</span>
+					<dl className='mt-8 grid gap-4 border-y border-hairline py-5 sm:grid-cols-2 lg:grid-cols-4'>
+						<div>
+							<dt className='text-caption text-ink-muted-48'>Role</dt>
+							<dd className='mt-1 text-body-strong text-ink'>
+								{projectRole(project.tech)}
+							</dd>
 						</div>
-
-						<div className='space-y-3'>
-							<h1 className='bbh-bartle-regular text-4xl font-medium leading-[1.08] tracking-tight text-white sm:text-5xl'>
-								{project.title}
-							</h1>
-							<p className='text-sm leading-6 text-white/60 sm:text-base'>
-								{project.tagline}
-							</p>
+						<div>
+							<dt className='text-caption text-ink-muted-48'>Focus</dt>
+							<dd className='mt-1 text-body-strong text-ink'>
+								{projectFocus(project.tech)}
+							</dd>
 						</div>
-
-						<p className='text-base leading-7 text-white/75 sm:text-lg'>
-							{summary}
-						</p>
-
-						{linkEntries.length ? (
-							<div className='flex flex-wrap items-center gap-x-5 gap-y-2 text-sm'>
-								{linkEntries.map(([kind, href]) => {
-									const label =
-										kind === "github"
-											? "GitHub"
-											: kind === "demo"
-												? "Live demo"
-												: "Case study";
-									const isInternal = Boolean(href && href.startsWith("/"));
-
-									if (!href) return null;
-									return isInternal ? (
-										<Link
-											key={kind}
-											to={href}
-											className='text-white/80 underline underline-offset-4 hover:text-[#ff8c42]'
-										>
-											{label}
-										</Link>
-									) : (
-										<a
-											key={kind}
-											href={href}
-											target='_blank'
-											rel='noreferrer'
-											className='text-white/80 underline underline-offset-4 hover:text-[#ff8c42]'
-										>
-											{label}
-										</a>
-									);
-								})}
-							</div>
-						) : null}
-
-						<div className='rounded-2xl border border-[#ff8c42]/15 bg-neutral-900/40 p-6 ring-1 ring-[#ff8c42]/10'>
-							<TableOfContents sections={tocSections} />
+						<div>
+							<dt className='text-caption text-ink-muted-48'>Stack</dt>
+							<dd className='mt-1 text-caption text-ink-muted-80'>
+								{project.tech.slice(0, 4).join(" · ")}
+							</dd>
 						</div>
-					</div>
+						<div>
+							<dt className='text-caption text-ink-muted-48'>Status</dt>
+							<dd className='mt-1 inline-flex items-center gap-2 text-body-strong text-ink'>
+								<span
+									className='h-1.5 w-1.5 rounded-full bg-status-success'
+									aria-hidden='true'
+								/>
+								{project.status}
+							</dd>
+						</div>
+					</dl>
 				</header>
 
-				<section className='mx-auto max-w-400 px-8 pb-16 lg:px-16 sm:pb-20'>
-					<article className='border-t border-white/10 pt-10'>
-						<div className='space-y-10 text-white/70'>
-							<section id='overview' className='scroll-mt-24'>
-								<h2 className='bbh-bartle-regular flex items-center gap-3 text-xl font-semibold tracking-tight text-white sm:text-2xl'>
-									<span
-										className='h-px w-8 bg-[#ff8c42]/60'
-										aria-hidden='true'
-									/>
-									<span>Overview</span>
-								</h2>
-								<p className='mt-3 leading-8'>
-									{caseStudy?.overview?.trim()
-										? caseStudy.overview
-										: "A short case study on the goals, decisions, and outcomes behind this project."}
-								</p>
-							</section>
+				<section className='mx-auto w-full max-w-article px-6 pb-12'>
+					<CasePreview project={project} />
+				</section>
 
-							{caseStudy?.problem?.trim() ? (
-								<section id='problem' className='scroll-mt-24'>
-									<h2 className='bbh-bartle-regular flex items-center gap-3 text-xl font-semibold tracking-tight text-white sm:text-2xl'>
-										<span
-											className='h-px w-8 bg-[#ff8c42]/60'
-											aria-hidden='true'
-										/>
-										<span>Problem</span>
+				<section className='mx-auto w-full max-w-shell px-6 pb-20 lg:px-12'>
+					<div className='flex flex-col gap-2 border-y border-hairline py-6 sm:flex-row sm:items-baseline sm:gap-8'>
+						<p className='text-caption-strong uppercase tracking-wide text-primary'>
+							Proof
+						</p>
+						<p className='text-body-base text-ink-muted-80'>
+							<span className='font-display text-display-md leading-none text-ink'>
+								{project.proof.value}
+							</span>{" "}
+							 {project.proof.label}
+						</p>
+					</div>
+
+					<div className='mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start'>
+						<article className='min-w-0'>
+							<div className='max-w-3xl space-y-10'>
+								<section id='overview' className='scroll-mt-24'>
+									<h2 className='font-display-md text-display-md text-ink'>
+										Overview
 									</h2>
-									<p className='mt-3 leading-8'>{caseStudy.problem}</p>
+									<p className='mt-3 text-body-base text-ink-muted-80'>
+										{caseStudy?.overview?.trim()
+											? caseStudy.overview
+											: "A short case study on the goals, decisions, and outcomes behind this project."}
+									</p>
 								</section>
-							) : null}
 
-							{caseStudy?.solution?.trim() ? (
-								<section id='approach' className='scroll-mt-24'>
-									<h2 className='bbh-bartle-regular flex items-center gap-3 text-xl font-semibold tracking-tight text-white sm:text-2xl'>
-										<span
-											className='h-px w-8 bg-[#ff8c42]/60'
-											aria-hidden='true'
-										/>
-										<span>Approach</span>
-									</h2>
-									<p className='mt-3 leading-8'>{caseStudy.solution}</p>
-								</section>
-							) : null}
+								{caseStudy?.problem?.trim() ? (
+									<section id='problem' className='scroll-mt-24'>
+										<h2 className='font-display-md text-display-md text-ink'>
+											Problem
+										</h2>
+										<p className='mt-3 text-body-base text-ink-muted-80'>
+											{caseStudy.problem}
+										</p>
+									</section>
+								) : null}
 
-							{caseStudy?.highlights?.length ? (
-								<section
-									id='highlights'
-									className='scroll-mt-24 rounded-2xl border border-[#ff8c42]/15 bg-neutral-900/40 p-6 ring-1 ring-[#ff8c42]/10'
-								>
-									<h2 className='text-sm font-semibold tracking-widest text-[#ff8c42]/80'>
-										HIGHLIGHTS
+								{caseStudy?.solution?.trim() ? (
+									<section id='approach' className='scroll-mt-24'>
+										<h2 className='font-display-md text-display-md text-ink'>
+											Approach
+										</h2>
+										<p className='mt-3 text-body-base text-ink-muted-80'>
+											{caseStudy.solution}
+										</p>
+									</section>
+								) : null}
+
+								{caseStudy?.highlights?.length ? (
+									<section
+										id='highlights'
+										className='scroll-mt-24 rounded-lg border border-hairline bg-canvas-parchment p-lg'
+									>
+										<h2 className='font-display-lg text-tagline text-ink'>
+											Highlights
+										</h2>
+										<ul className='mt-3 list-disc space-y-2 pl-5 text-body-base text-ink-muted-80 marker:text-primary'>
+											{caseStudy.highlights.map((item) => (
+												<li key={item}>{item}</li>
+											))}
+										</ul>
+									</section>
+								) : null}
+
+								{caseStudy?.learnings?.length ? (
+									<section id='learnings' className='scroll-mt-24'>
+										<h2 className='font-display-md text-display-md text-ink'>
+											Learnings
+										</h2>
+										<ul className='mt-3 list-disc space-y-2 pl-5 text-body-base text-ink-muted-80 marker:text-primary'>
+											{caseStudy.learnings.map((item) => (
+												<li key={item}>{item}</li>
+											))}
+										</ul>
+									</section>
+								) : null}
+
+								{caseStudy?.nextSteps?.length ? (
+									<section id='next-steps' className='scroll-mt-24'>
+										<h2 className='font-display-md text-display-md text-ink'>
+											Next steps
+										</h2>
+										<ul className='mt-3 list-disc space-y-2 pl-5 text-body-base text-ink-muted-80 marker:text-primary'>
+											{caseStudy.nextSteps.map((item) => (
+												<li key={item}>{item}</li>
+											))}
+										</ul>
+									</section>
+								) : null}
+
+								<section id='tech-stack' className='scroll-mt-24'>
+									<h2 className='font-display-md text-display-md text-ink'>
+										Tech stack
 									</h2>
-									<ul className='mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-white/70'>
-										{caseStudy.highlights.map((item) => (
-											<li key={item}>{item}</li>
+									<div className='mt-3 flex flex-wrap gap-2'>
+										{project.tech.map((t) => (
+											<span
+												key={t}
+												className='rounded-pill bg-canvas-parchment px-3 py-1 text-caption text-ink-muted-80'
+											>
+												{t}
+											</span>
 										))}
-									</ul>
+									</div>
 								</section>
-							) : null}
+							</div>
 
-							{caseStudy?.learnings?.length ? (
-								<section id='learnings' className='scroll-mt-24'>
-									<h2 className='bbh-bartle-regular flex items-center gap-3 text-xl font-semibold tracking-tight text-white sm:text-2xl'>
-										<span
-											className='h-px w-8 bg-[#ff8c42]/60'
-											aria-hidden='true'
-										/>
-										<span>Learnings</span>
-									</h2>
-									<ul className='mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-white/70'>
-										{caseStudy.learnings.map((item) => (
-											<li key={item}>{item}</li>
-										))}
-									</ul>
-								</section>
-							) : null}
-
-							{caseStudy?.nextSteps?.length ? (
-								<section id='next-steps' className='scroll-mt-24'>
-									<h2 className='bbh-bartle-regular flex items-center gap-3 text-xl font-semibold tracking-tight text-white sm:text-2xl'>
-										<span
-											className='h-px w-8 bg-[#ff8c42]/60'
-											aria-hidden='true'
-										/>
-										<span>Next steps</span>
-									</h2>
-									<ul className='mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-white/70'>
-										{caseStudy.nextSteps.map((item) => (
-											<li key={item}>{item}</li>
-										))}
-									</ul>
-								</section>
-							) : null}
-
-							<section id='tech-stack' className='scroll-mt-24'>
-								<h2 className='bbh-bartle-regular flex items-center gap-3 text-xl font-semibold tracking-tight text-white sm:text-2xl'>
-									<span
-										className='h-px w-8 bg-[#ff8c42]/60'
-										aria-hidden='true'
-									/>
-									<span>Tech stack</span>
-								</h2>
-								<div className='mt-4 flex flex-wrap gap-2'>
-									{project.tech.map((t) => (
-										<span
-											key={t}
-											className='rounded bg-white/5 px-2 py-1 text-xs text-white/70'
-										>
-											{t}
+							<nav
+								aria-label='Project navigation'
+								className='mt-16 grid gap-4 border-t border-hairline pt-8 sm:grid-cols-2'
+							>
+								{previousProject ? (
+									<Link
+										to={`/projects/${previousProject.slug}`}
+										className='group rounded-lg border border-hairline p-lg transition-colors hover:border-primary'
+									>
+										<span className='text-caption text-ink-muted-48'>
+											Previous case
 										</span>
-									))}
-								</div>
-							</section>
-						</div>
-					</article>
+										<span className='mt-2 block font-display-md text-tagline text-ink transition-colors group-hover:text-primary'>
+											{previousProject.title}
+										</span>
+									</Link>
+								) : (
+									<span aria-hidden='true' />
+								)}
+
+								{nextProject ? (
+									<Link
+										to={`/projects/${nextProject.slug}`}
+										className='group rounded-lg border border-hairline p-lg text-left transition-colors hover:border-primary sm:text-right'
+									>
+										<span className='text-caption text-ink-muted-48'>
+											Next case
+										</span>
+										<span className='mt-2 block font-display-md text-tagline text-ink transition-colors group-hover:text-primary'>
+											{nextProject.title}
+										</span>
+									</Link>
+								) : null}
+							</nav>
+						</article>
+
+						<aside className='hidden lg:block'>
+							<div className='sticky top-24 rounded-lg border border-hairline bg-canvas p-lg'>
+								<TableOfContents sections={tocSections} />
+							</div>
+						</aside>
+					</div>
 				</section>
 			</main>
 
-			<div className='relative'>
-				<Footer />
-			</div>
+			<Footer />
 		</div>
 	);
 }

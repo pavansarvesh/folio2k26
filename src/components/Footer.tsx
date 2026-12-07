@@ -1,104 +1,95 @@
 import { Link } from "react-router-dom";
 
+const columnHeading = "text-caption-strong text-ink";
+const footerLink =
+	"text-dense-link text-ink-muted-80 transition-colors hover:text-primary";
+
 export default function Footer() {
 	const year = new Date().getFullYear();
 
 	return (
-		<footer className='border-t border-white/10'>
-			<div className='mx-auto max-w-400 px-8 py-8 text-sm lg:px-16 max-[639px]:py-5 max-[639px]:text-[10px]'>
-				<div className='flex flex-col gap-4 max-[639px]:gap-3'>
-					<div className='flex flex-row items-center justify-between gap-4 max-[639px]:flex-col max-[639px]:items-start max-[639px]:gap-3'>
-						<div className='text-white/70'>
-							<span className='text-[#ff8c42]/90'>© {year} Pavan Sarvesh</span>{" "}
-							·{" "}
-							<a
-								href='https://vite.dev'
-								target='_blank'
-								rel='noreferrer'
-								className='text-white/70 underline-offset-4 hover:text-[#ff8c42] hover:underline'
-							>
-								Built with Vite
-							</a>
-						</div>
-
-						<div className='flex flex-wrap items-center gap-6 max-[639px]:w-full max-[639px]:justify-between max-[639px]:gap-3'>
-							<Link
-								to='/about'
-								className='whitespace-nowrap text-white/70 underline-offset-4 hover:text-[#ff8c42] hover:underline'
-							>
-								About
-							</Link>
-							<Link
-								to='/projects'
-								className='whitespace-nowrap text-white/70 underline-offset-4 hover:text-[#ff8c42] hover:underline'
-							>
-								Work
-							</Link>
-							<Link
-								to='/contacts'
-								className='whitespace-nowrap text-white/70 underline-offset-4 hover:text-[#ff8c42] hover:underline'
-							>
-								Contacts
-							</Link>
-							<a
-								href='#top'
-								className='whitespace-nowrap text-white/70 underline-offset-4 hover:text-[#ff8c42] hover:underline'
-							>
-								Back to top
-							</a>
-						</div>
+		<footer className='bg-canvas-parchment text-ink-muted-80'>
+			<div className='mx-auto w-full max-w-shell px-6 py-16 lg:px-12'>
+				<div className='grid gap-10 sm:grid-cols-2 lg:grid-cols-4'>
+					<div className='lg:col-span-2'>
+						<p className='text-tagline font-tagline text-ink'>
+							Pavan Sarvesh
+						</p>
+						<p className='mt-2 max-w-tight text-caption text-ink-muted-48'>
+							Full-stack engineer building complete products  interfaces, APIs,
+							and secure on-chain logic.
+						</p>
 					</div>
 
-					<div className='flex items-center gap-4 font-["JetBrains_Mono",monospace] text-[11px] uppercase tracking-widest text-white/60 max-[639px]:w-full max-[639px]:justify-between max-[639px]:text-[10px]'>
-						<div className='flex flex-wrap items-center gap-x-3 gap-y-2 max-[639px]:flex-1 max-[639px]:justify-between max-[639px]:gap-3 max-[639px]:whitespace-nowrap'>
-							<a
-								href='https://amrita.town'
-								target='_blank'
-								rel='noreferrer'
-								className='transition hover:text-[#ff8c42]'
-							>
-								amrita.town
-							</a>
-							<span className='text-[#ff8c42]/60' aria-hidden='true'>
-								/
-							</span>
-							<a
-								href='https://amrita.town/prev'
-								target='_blank'
-								rel='noreferrer'
-								className='transition hover:text-[#ff8c42]'
-							>
-								← prev
-							</a>
-							<span className='text-[#ff8c42]/60' aria-hidden='true'>
-								/
-							</span>
-							<a
-								href='https://amrita.town/random'
-								target='_blank'
-								rel='noreferrer'
-								className='transition hover:text-[#ff8c42]'
-							>
-								⚄ random
-							</a>
-							<span className='text-[#ff8c42]/60' aria-hidden='true'>
-								/
-							</span>
-							<a
-								href='https://amrita.town/next'
-								target='_blank'
-								rel='noreferrer'
-								className='transition hover:text-[#ff8c42]'
-							>
-								next →
-							</a>
-						</div>
-
-						<span
-							className='hidden h-px flex-1 bg-[#ff8c42]/40 sm:block'
-							aria-hidden='true'
-						/>
+					<div>
+						<p className={columnHeading}>Navigate</p>
+						<ul className='mt-2'>
+							<li>
+								<Link to='/projects' className={footerLink}>
+									Work
+								</Link>
+							</li>
+							<li>
+								<Link to='/about' className={footerLink}>
+									About
+								</Link>
+							</li>
+							<li>
+								<Link to='/blogs' className={footerLink}>
+									Writing
+								</Link>
+							</li>
+							<li>
+								<Link to='/contacts' className={footerLink}>
+									Contact
+								</Link>
+							</li>
+						</ul>
 					</div>
+
+					<div>
+						<p className={columnHeading}>Elsewhere</p>
+						<ul className='mt-2'>
+							<li>
+								<a
+									href='https://github.com/pavansarvesh'
+									target='_blank'
+									rel='noreferrer'
+									className={footerLink}
+								>
+									GitHub
+								</a>
+							</li>
+							<li>
+								<a
+									href='https://www.linkedin.com/in/pavansarvesh/'
+									target='_blank'
+									rel='noreferrer'
+									className={footerLink}
+								>
+									LinkedIn
+								</a>
+							</li>
+							<li>
+								<a
+									href='mailto:pavansarveshr@gmail.com'
+									className={footerLink}
+								>
+									Email
+								</a>
+							</li>
+							<li>
+								<Link to='/resume' className={footerLink}>
+									Résumé
+								</Link>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<div className='mt-12 flex flex-col gap-2 border-t border-hairline pt-6 text-fine-print text-ink-muted-48 sm:flex-row sm:items-center sm:justify-between'>
+					<p>© {year} Pavan Sarvesh. All rights reserved.</p>
+					<p>Built with React, TypeScript and Vite.</p>
 				</div>
 			</div>
 		</footer>

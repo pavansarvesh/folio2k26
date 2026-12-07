@@ -1,3 +1,4 @@
+opencode -s ses_daf130e1cffe53Wb4ofOEdSRYj
 <div align="center">
   <!-- Optional: remove this line if you don't want a logo in the README -->
   <img src="public/logo.png" width="96" alt="Site logo" />
@@ -6,7 +7,7 @@
 
   <p>Personal portfolio site built with React + TypeScript + Vite.</p>
 
-  <img src="public/screenshot.png" width="1000" alt="Site screenshot" />
+  <img src="public/og.png" width="1000" alt="Pavan Sarvesh  full-stack engineer" />
 </div>
 
 ## Contents
@@ -48,13 +49,13 @@ This repo contains a React single-page application (SPA) with a small API layer 
 
 ## Project Structure
 
-- `src/` — main frontend app
-  - `src/pages/` — route-level pages
-  - `src/components/` — reusable UI components
-  - `src/data/` — static content (projects/skills/experience/etc.)
-- `api/` — Vercel serverless functions (deployed API)
-- `server/` — local Express server for API during development
-- `public/` — static assets (includes `logo.png` and `screenshot.png`)
+- `src/`  main frontend app
+  - `src/pages/`  route-level pages
+  - `src/components/`  reusable UI components
+  - `src/data/`  static content (projects/skills/experience/etc.)
+- `api/`  Vercel serverless functions (deployed API)
+- `server/`  local Express server for API during development
+- `public/`  static assets (includes `logo.png` and `og.png`)
 
 ## Getting Started
 
@@ -181,8 +182,8 @@ You’ll see a status badge:
 
 The app uses these endpoints:
 
-- `GET /api/wakatime` — proxies WakaTime “last 7 days” stats
-- `GET /api/spotify` — returns the most recently played Spotify track
+- `GET /api/wakatime`  proxies WakaTime “last 7 days” stats
+- `GET /api/spotify`  returns the most recently played Spotify track
 
 Notes:
 

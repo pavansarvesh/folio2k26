@@ -1,152 +1,103 @@
-import { useLayoutEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
+import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
-import { useLocation } from "react-router-dom";
+
+import ThemeToggle from "./ThemeToggle";
+
+const links = [
+	{ to: "/projects", label: "Projects" },
+	{ to: "/about", label: "About" },
+	{ to: "/blogs", label: "Writing" },
+	{ to: "/contacts", label: "Contact" },
+];
 
 const Navbar = () => {
-	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-	const rootRef = useRef<HTMLElement | null>(null);
-	const location = useLocation();
+	const [menuOpen, setMenuOpen] = useState(false);
 
-	useLayoutEffect(() => {
-		if (!rootRef.current || location.pathname !== "/") {
-			return;
-		}
+	useEffect(() => {
+		if (!menuOpen) return;
 
-		const ctx = gsap.context(() => {
-			gsap.fromTo(
-				".nav-anim",
-				{ opacity: 0, y: 0 },
-				{
-					opacity: 1,
-					y: 0,
-					duration: 0.8,
-					ease: "power3.out",
-					stagger: 0.1,
-					delay: 0.12,
-				},
-			);
-		}, rootRef);
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key === "Escape") setMenuOpen(false);
+		};
 
-		return () => ctx.revert();
-	}, [location.pathname]);
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [menuOpen]);
 
-	const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
+	const closeMenu = () => setMenuOpen(false);
+
+	const menuLinkClass = ({ isActive }: { isActive: boolean }) =>
 		[
-			"font-['JetBrains_Mono'] text-sm uppercase tracking-[0.06em] transition-colors duration-200",
-			isActive ? "text-[#ff8c42]" : "text-white/60 hover:text-[#ff8c42]",
+			"block rounded-sm px-2 py-3 text-tagline transition-colors",
+			isActive ? "text-primary" : "text-ink hover:text-primary",
 		].join(" ");
 
-	const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
-		isActive
-			? "rounded-xl bg-white/5 px-3 py-2 font-['JetBrains_Mono'] text-[#ff8c42]"
-			: "rounded-xl px-3 py-2 font-['JetBrains_Mono'] text-white/75 hover:bg-white/5 hover:text-[#ff8c42]";
-
 	return (
-		<header
-			ref={rootRef}
-			className='fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-[#0d0d0d]/80 backdrop-blur-xl'
-		>
-			<div className='relative mx-auto flex w-full max-w-400 items-center justify-between px-8 py-6 '>
-				<a href='/'>
-					<div className="nav-anim font-['Playfair_Display',serif] text-3xl font-black leading-none tracking-tight text-white">
-						PS
-					</div>
-				</a>
+		<header className='fixed inset-x-0 top-0 z-50 border-b border-hairline bg-canvas text-ink'>
+			<div className='mx-auto flex h-14 w-full max-w-shell items-center justify-between gap-4 px-4 sm:px-8'>
+				<NavLink
+					to='/'
+					className='flex min-w-0 items-baseline gap-2'
+					onClick={closeMenu}
+				>
+					<span className='truncate text-body-strong tracking-tight text-ink'>
+						Pavan Sarvesh
+					</span>
+					<span className='hidden font-code text-fine-print uppercase tracking-wide text-ink-muted-48 sm:inline'>
+						/ Full-stack
+					</span>
+				</NavLink>
 
-				<nav className='ml-auto hidden items-center justify-end gap-12 sm:flex'>
-					<NavLink
-						to='/projects'
-						className={(props) => `nav-anim ${desktopLinkClass(props)}`}
-					>
-						Work
-					</NavLink>
-					<NavLink
-						to='/about'
-						end
-						className={(props) => `nav-anim ${desktopLinkClass(props)}`}
-					>
-						About
-					</NavLink>
-					<NavLink
-						to='/blogs'
-						className={(props) => `nav-anim ${desktopLinkClass(props)}`}
-					>
-						Blogs
-					</NavLink>
-					<NavLink
-						to='/contacts'
-						className={(props) => `nav-anim ${desktopLinkClass(props)}`}
-					>
-						Contacts
-					</NavLink>
+				<div className='flex shrink-0 items-center gap-2 sm:gap-3'>
+					<ThemeToggle />
+
 					<NavLink
 						to='/resume'
-						className="nav-anim rounded-md bg-[#ff8c42] px-4 py-2 font-['Inter'] text-sm font-semibold text-black transition-colors hover:bg-[#ff8c42]"
+						className='hidden rounded-pill bg-primary px-4 py-2 text-caption-strong text-on-primary transition-colors hover:bg-primary-focus active:scale-95 sm:inline-flex'
 					>
-						Resume
+						Résumé
 					</NavLink>
-				</nav>
 
-				<div className='flex items-center gap-3'>
 					<button
 						type='button'
-						className="inline-flex rounded-full border border-white/15 bg-white/5 px-4 py-2 font-['JetBrains_Mono'] text-xs font-medium text-white hover:bg-white/10 sm:hidden"
-						aria-expanded={mobileMenuOpen}
-						aria-controls='mobile-nav'
-						onClick={() => setMobileMenuOpen((prev) => !prev)}
+						className='rounded-pill border border-hairline px-3 py-2 text-caption-strong text-ink-muted-80 transition-colors hover:border-ink hover:text-ink'
+						aria-expanded={menuOpen}
+						aria-controls='site-menu'
+						onClick={() => setMenuOpen((open) => !open)}
 					>
-						MENU
+						{menuOpen ? "Close" : "Menu"}
 					</button>
 				</div>
+			</div>
 
-				<div
-					id='mobile-nav'
-					className={
-						mobileMenuOpen
-							? "absolute left-0 right-0 top-full mt-3 rounded-2xl border border-white/10 bg-[#0d0d0d]/95 p-4 backdrop-blur sm:hidden"
-							: "hidden"
-					}
+			<div
+				id='site-menu'
+				className={
+					menuOpen ? "border-t border-hairline bg-canvas" : "hidden"
+				}
+			>
+				<nav
+					aria-label='Main navigation'
+					className='mx-auto grid w-full max-w-shell gap-1 px-4 py-4 sm:grid-cols-2 sm:px-8'
 				>
-					<div className='grid gap-2 text-sm'>
+					{links.map((link) => (
 						<NavLink
-							to='/projects'
-							className={mobileLinkClass}
-							onClick={() => setMobileMenuOpen(false)}
+							key={link.to}
+							to={link.to}
+							className={menuLinkClass}
+							onClick={closeMenu}
 						>
-							Work
+							{link.label}
 						</NavLink>
-						<NavLink
-							to='/about'
-							end
-							className={mobileLinkClass}
-							onClick={() => setMobileMenuOpen(false)}
-						>
-							About
-						</NavLink>
-						<NavLink
-							to='/blogs'
-							className={mobileLinkClass}
-							onClick={() => setMobileMenuOpen(false)}
-						>
-							Blogs
-						</NavLink>
-						<NavLink
-							to='/contacts'
-							className={mobileLinkClass}
-							onClick={() => setMobileMenuOpen(false)}
-						>
-							Contacts
-						</NavLink>
-						<NavLink
-							to='/resume'
-							className="rounded-xl bg-[#ff8c42] px-3 py-2 font-['Inter'] font-semibold text-black hover:bg-[#ff8c42]"
-							onClick={() => setMobileMenuOpen(false)}
-						>
-							Resume
-						</NavLink>
-					</div>
-				</div>
+					))}
+					<NavLink
+						to='/resume'
+						className='mt-2 inline-flex w-fit rounded-pill bg-primary px-5 py-2.5 text-body-base text-on-primary transition-colors hover:bg-primary-focus sm:hidden'
+						onClick={closeMenu}
+					>
+						Résumé
+					</NavLink>
+				</nav>
 			</div>
 		</header>
 	);

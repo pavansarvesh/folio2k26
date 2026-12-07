@@ -35,20 +35,19 @@ async function sha256File(file: File): Promise<`0x${string}`> {
 function badgeStyles(status: VerificationStatus): string {
 	switch (status) {
 		case "verified":
-			return "border-emerald-500/30 bg-emerald-500/10 text-emerald-300";
+			return "border-status-success/30 bg-status-success/10 text-status-success";
 		case "mismatch":
-			return "border-rose-500/30 bg-rose-500/10 text-rose-300";
 		case "error":
-			return "border-rose-500/30 bg-rose-500/10 text-rose-300";
+			return "border-status-danger/30 bg-status-danger/10 text-status-danger";
 		case "verifying":
-			return "border-[#ff8c42]/30 bg-[#ff8c42]/10 text-[#ff8c42]";
+			return "border-primary/30 bg-primary/10 text-primary";
 		case "ready":
-			return "border-white/15 bg-white/5 text-white/70";
+			return "border-hairline bg-canvas text-ink-muted-80";
 		case "awaiting_file":
-			return "border-white/10 bg-white/5 text-white/60";
+			return "border-hairline bg-canvas-parchment text-ink-muted-48";
 		case "loading":
 		default:
-			return "border-white/10 bg-white/5 text-white/60";
+			return "border-hairline bg-canvas-parchment text-ink-muted-48";
 	}
 }
 
@@ -100,7 +99,6 @@ export default function ResumeVerifier({ onChainData }: ResumeVerifierProps) {
 			}
 		}
 
-		// If parent already fetched on-chain data, use it and skip re-fetch.
 		if (typeof onChainData !== "undefined") {
 			setOnChain(onChainData ?? null);
 			setLoading(false);
@@ -152,19 +150,17 @@ export default function ResumeVerifier({ onChainData }: ResumeVerifierProps) {
 	}
 
 	return (
-		<div className='w-full rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4 sm:p-6'>
-			<div className='flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3'>
+		<div className='w-full rounded-lg border border-hairline bg-canvas p-lg'>
+			<div className='flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between'>
 				<div className='min-w-0'>
-					<h3 className='text-base font-semibold text-white'>
-						Resume Verifier
-					</h3>
-					<p className='mt-1 text-sm text-white/60'>
-						Choose the downloaded PDF, then click verify.
+					<h3 className='text-body-strong text-ink'>Resume verifier</h3>
+					<p className='mt-1 text-caption text-ink-muted-48'>
+						Choose the downloaded PDF, then verify it against the on-chain hash.
 					</p>
 				</div>
-				<div className='flex w-full flex-wrap items-center gap-3 sm:w-auto sm:justify-end'>
+				<div className='flex flex-wrap items-center gap-3'>
 					<span
-						className={`inline-flex w-fit shrink-0 items-center rounded-full border px-3 py-1 text-xs font-medium ${badgeStyles(
+						className={`inline-flex w-fit items-center rounded-pill border px-3 py-1 text-caption font-normal ${badgeStyles(
 							status
 						)}`}
 					>
@@ -174,20 +170,20 @@ export default function ResumeVerifier({ onChainData }: ResumeVerifierProps) {
 						href={`https://sepolia.etherscan.io/address/${RESUME_CONTRACT_ADDRESS}`}
 						target='_blank'
 						rel='noreferrer'
-						className='whitespace-nowrap text-xs font-medium text-white/60 underline decoration-white/20 underline-offset-4 hover:text-[#ff8c42] hover:decoration-[#ff8c42]'
+						className='whitespace-nowrap text-caption text-primary transition-colors hover:text-primary-focus'
 					>
-						View on Etherscan
+						Etherscan
 					</a>
 				</div>
 			</div>
 
 			<div className='mt-5 flex flex-col gap-3 sm:flex-row sm:items-center'>
-				<label className='flex w-full min-w-0 flex-col gap-2 overflow-hidden rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white/70 sm:flex-1 sm:flex-row sm:items-center sm:gap-3'>
-					<span className='shrink-0 text-white/60'>PDF</span>
+				<label className='flex w-full min-w-0 flex-col gap-2 overflow-hidden rounded-md border border-hairline bg-canvas-parchment px-4 py-2.5 text-caption text-ink-muted-80 sm:flex-1 sm:flex-row sm:items-center sm:gap-3'>
+					<span className='shrink-0 text-ink-muted-48'>PDF</span>
 					<input
 						type='file'
 						accept='application/pdf'
-						className='w-full min-w-0 text-xs text-white file:mr-4 file:rounded-full file:border-0 file:bg-white/10 file:px-4 file:py-2 file:text-xs file:font-medium file:text-white hover:file:bg-white/15'
+						className='w-full min-w-0 text-caption text-ink-muted-80 file:mr-4 file:rounded-pill file:border-0 file:bg-canvas file:px-4 file:py-2 file:text-caption file:text-ink-muted-80'
 						onChange={(e) => {
 							const next = e.target.files?.[0] ?? null;
 							setFile(next);
@@ -202,33 +198,33 @@ export default function ResumeVerifier({ onChainData }: ResumeVerifierProps) {
 					type='button'
 					onClick={onVerify}
 					disabled={loading || verifying || !file || !onChainHash}
-					className='inline-flex w-full items-center justify-center rounded-full bg-[#ff8c42] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#ff8c42] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto'
+					className='inline-flex w-full items-center justify-center rounded-pill bg-primary px-5 py-2.5 text-body-base text-on-primary transition-colors hover:bg-primary-focus disabled:cursor-not-allowed disabled:opacity-40 active:scale-95 sm:w-auto'
 				>
 					{verifying ? "Verifying…" : "Verify"}
 				</button>
 			</div>
 
 			{error ? (
-				<div className='mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-200'>
-					<p className='font-medium'>Resume verification failed</p>
-					<p className='mt-1 whitespace-pre-wrap text-rose-200/90'>{error}</p>
+				<div className='mt-4 rounded-sm border border-status-danger/30 bg-status-danger/10 p-4 text-caption text-status-danger'>
+					<p className='font-normal'>Verification failed</p>
+					<p className='mt-1 whitespace-pre-wrap'>{error}</p>
 				</div>
 			) : null}
 
 			<div className='mt-5 space-y-3'>
 				<div>
-					<p className='text-xs tracking-widest text-white/50'>ON-CHAIN HASH</p>
-					<p className='mt-1 break-all rounded-xl border border-white/10 bg-black/20 p-3 font-mono text-xs text-white/70'>
-						{onChainHash ?? "—"}
+					<p className='text-caption-strong text-ink-muted-48'>On-chain hash</p>
+					<p className='mt-1 break-all rounded-sm border border-hairline bg-canvas-parchment p-3 font-code text-fine-print text-ink-muted-80'>
+						{onChainHash ?? ""}
 					</p>
 				</div>
 
 				<div>
-					<p className='text-xs tracking-widest text-white/50'>
-						UPLOADED FILE HASH
+					<p className='text-caption-strong text-ink-muted-48'>
+						Uploaded file hash
 					</p>
-					<p className='mt-1 break-all rounded-xl border border-white/10 bg-black/20 p-3 font-mono text-xs text-white/70'>
-						{uploadedHash ?? "—"}
+					<p className='mt-1 break-all rounded-sm border border-hairline bg-canvas-parchment p-3 font-code text-fine-print text-ink-muted-80'>
+						{uploadedHash ?? ""}
 					</p>
 				</div>
 			</div>

@@ -2,174 +2,170 @@ import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { Link } from "react-router-dom";
 
+import { projects } from "../data/projects";
+
+const RING_RADIUS = 78;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+
 const Hero = () => {
 	const rootRef = useRef<HTMLElement | null>(null);
+	const ringRef = useRef<SVGCircleElement | null>(null);
+
+	const caseStudies = projects.length;
+	const liveDemos = projects.filter((project) => Boolean(project.links.demo))
+		.length;
+	const ringOffset =
+		RING_CIRCUMFERENCE *
+		(1 - (caseStudies ? liveDemos / caseStudies : 0));
 
 	useLayoutEffect(() => {
-		if (!rootRef.current) {
-			return;
-		}
+		if (!rootRef.current) return;
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
 		const ctx = gsap.context(() => {
-			gsap.set(
-				[
-					".hero-label",
-					".hero-name-1",
-					".hero-name-2",
-					".hero-dot-1",
-					".hero-dot-2",
-					".hero-desc",
-					".hero-btn",
-					".hero-role",
-				],
-				{ opacity: 0 },
-			);
+			gsap.from(".hero-reveal", {
+				y: 24,
+				opacity: 0,
+				duration: 0.9,
+				ease: "power3.out",
+				stagger: 0.1,
+			});
 
-			const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-
-			tl.fromTo(
-				".hero-label",
-				{ x: -52, opacity: 0 },
-				{ x: 0, opacity: 1, duration: 1 },
-			)
-				.fromTo(
-					".hero-name-1",
-					{ y: 150, opacity: 0 },
-					{ y: 0, opacity: 1, duration: 1.4 },
-					"-=0.55",
-				)
-				.fromTo(
-					".hero-dot-1",
-					{ scale: 0, opacity: 0, transformOrigin: "center center" },
-					{ scale: 1, opacity: 1, duration: 0.8, ease: "back.out(2)" },
-					"-=0.35",
-				)
-				.fromTo(
-					".hero-name-2",
-					{ y: 150, opacity: 0 },
-					{ y: 0, opacity: 1, duration: 1.4 },
-					"-=1.05",
-				)
-				.fromTo(
-					".hero-dot-2",
-					{ scale: 0, opacity: 0, transformOrigin: "center center" },
-					{ scale: 1, opacity: 0.6, duration: 0.8, ease: "back.out(2)" },
-					"-=0.35",
-				)
-				.fromTo(
-					".hero-desc",
-					{ y: 30, opacity: 0 },
-					{ y: 0, opacity: 1, duration: 1 },
-					"-=0.7",
-				)
-				.fromTo(
-					".hero-btn",
-					{ y: 26, opacity: 0 },
-					{ y: 0, opacity: 1, duration: 0.8, stagger: 0.12 },
-					"-=0.55",
-				)
-				.fromTo(
-					".hero-role",
-					{ x: 30, opacity: 0 },
-					{ x: 0, opacity: 1, duration: 0.8, stagger: 0.12 },
-					"-=0.6",
+			if (ringRef.current) {
+				gsap.fromTo(
+					ringRef.current,
+					{ strokeDashoffset: RING_CIRCUMFERENCE },
+					{
+						strokeDashoffset: ringOffset,
+						duration: 1.4,
+						ease: "power2.out",
+						delay: 0.4,
+					},
 				);
-
-			gsap.to(".hero-orbit-a", {
-				rotate: 360,
-				duration: 60,
-				repeat: -1,
-				ease: "none",
-				transformOrigin: "50% 50%",
-			});
-
-			gsap.to(".hero-orbit-b", {
-				rotate: -360,
-				duration: 60,
-				repeat: -1,
-				ease: "none",
-				transformOrigin: "50% 50%",
-			});
+			}
 		}, rootRef);
 
 		return () => ctx.revert();
-	}, []);
+	}, [ringOffset]);
 
 	return (
-		<section
-			ref={rootRef}
-			className='relative min-h-screen overflow-hidden border-b border-white/5 bg-[#0d0d0d]'
-		>
-			<div className='pointer-events-none absolute inset-0'>
-				<div className='hero-orbit-a absolute -right-24 top-8 h-125 w-125 rounded-full border border-[#ff8c42]/22 sm:h-170 sm:w-170' />
-				<div className='hero-orbit-b absolute -left-10 bottom-10 h-55 w-55 rounded-full border border-[#ff8c42]/18 sm:h-90 sm:w-90' />
+		<section ref={rootRef}>
+			<div className='bg-canvas text-ink'>
+				<div className='mx-auto w-full max-w-shell px-6 pt-20 sm:pt-32 lg:px-12'>
+					<div className='hero-reveal flex flex-row flex-wrap justify-between gap-x-4 gap-y-2 border-b border-hairline pb-5 text-caption uppercase tracking-wide text-ink-muted-48 sm:items-center'>
+						<p>Full-stack developer</p>
+						<p>Bengaluru, IN</p>
+					</div>
+
+					<h1
+						aria-label='Pavan Sarvesh'
+						className='hero-reveal mt-10 font-display text-wordmark uppercase text-ink sm:mt-20'
+					>
+						<span className='block sm:inline'>Pavan</span>{" "}
+						<span className='block sm:inline'>Sarvesh</span>
+					</h1>
+
+					<p className='hero-reveal mt-4 max-w-copy text-body-base leading-relaxed text-ink-muted-80 sm:mt-8 sm:text-caption sm:uppercase sm:tracking-wide'>
+						I build and ship complete products, from interface to API to
+						infrastructure.
+					</p>
+
+					{/* <div className='hero-reveal mt-12 rounded-lg border border-hairline bg-canvas p-8 sm:mt-16 sm:p-12'>
+						<div className='flex flex-col items-center justify-center gap-10 sm:flex-row sm:gap-24'>
+							<div className='flex size-40 flex-col items-center justify-center rounded-full bg-primary sm:size-52'>
+								<span className='font-display text-hero-display leading-none text-on-primary'>
+									{caseStudies}
+								</span>
+								<span className='mt-2 text-caption-strong uppercase tracking-wide text-on-primary/80'>
+									Case studies
+								</span>
+							</div>
+
+							<div className='relative flex size-40 items-center justify-center sm:size-52'>
+								<svg
+									viewBox='0 0 200 200'
+									className='absolute inset-0 h-full w-full -rotate-90'
+									aria-hidden='true'
+								>
+									<circle
+										cx='100'
+										cy='100'
+										r={RING_RADIUS}
+										fill='none'
+										strokeWidth='10'
+										className='stroke-hairline'
+									/>
+									<circle
+										ref={ringRef}
+										cx='100'
+										cy='100'
+										r={RING_RADIUS}
+										fill='none'
+										strokeWidth='10'
+										strokeLinecap='round'
+										strokeDasharray={RING_CIRCUMFERENCE}
+										strokeDashoffset={ringOffset}
+										className='stroke-primary'
+									/>
+								</svg>
+								<div className='flex flex-col items-center'>
+									<span className='font-display text-hero-display leading-none text-ink'>
+										{liveDemos}
+									</span>
+									<span className='mt-2 text-caption-strong uppercase tracking-wide text-ink-muted-48'>
+										Live demos
+									</span>
+								</div>
+							</div>
+						</div>
+					</div> */}
+
+					<div className='grid gap-8 border-t border-hairline py-12 sm:py-36 lg:grid-cols-12'>
+						<h2 className='hero-reveal font-display text-statement uppercase text-ink lg:col-span-7'>
+							I build the whole product  not just the interface.
+						</h2>
+
+						<div className='hero-reveal lg:col-span-4 lg:col-start-9'>
+							<p className='text-body-base text-ink-muted-80'>
+								Full-stack engineer working across React, TypeScript, Node, Go,
+								Python, and Solidity. I care about the path from interface to
+								data model to deployment  and the details that keep it running
+								after launch.
+							</p>
+							<div className='mt-6 flex flex-wrap gap-x-6 gap-y-2'>
+								<Link
+									to='/projects'
+									className='text-body-base text-primary transition-colors hover:text-primary-focus'
+								>
+									View case studies <span aria-hidden='true'>→</span>
+								</Link>
+								<Link
+									to='/about'
+									className='text-body-base text-primary transition-colors hover:text-primary-focus'
+								>
+									More about me <span aria-hidden='true'>→</span>
+								</Link>
+							</div>
+						</div>
+					</div>
+				</div>
 			</div>
 
-			<div className='relative mx-auto flex min-h-screen w-full max-w-450 flex-col px-6 pb-16 pt-28 sm:px-8 sm:pt-36 lg:px-16 lg:pt-48'>
-				<div className='hero-label mt-2 inline-flex items-center gap-4 font-["JetBrains_Mono",monospace] text-[10px] uppercase tracking-[0.3em] text-[#ff8c42] sm:gap-5 sm:text-sm'>
-					<span className='h-0.5 w-16 bg-[#ff8c42]' />
-					<span>CREATIVE DEVELOPER</span>
-				</div>
-
-				<div className='mt-12 flex flex-1 flex-col lg:mt-20'>
-					<div>
-						<div className='hero-name-1 relative inline-block font-["Playfair_Display",serif] text-[clamp(3.1rem,16vw,6rem)] font-black uppercase leading-[0.84] tracking-tight text-white sm:text-[clamp(4.4rem,12vw,12.5rem)]'>
-							PAVAN
-							<span className='hero-dot-1 absolute -right-4 top-[20%] h-2 w-2 rounded-full bg-[#ff8c42] sm:-right-5 sm:h-3 sm:w-3' />
-						</div>
-						<div className='mt-1 flex items-center gap-4 sm:gap-8 lg:ml-40'>
-							<span className='hero-dot-2 h-2 w-2 rounded-full bg-[#ff8c42] sm:h-3 sm:w-3' />
-							<div className='hero-name-2 font-["Playfair_Display",serif] text-[clamp(3.1rem,16vw,6rem)] font-black uppercase leading-[0.84] tracking-tight text-white sm:text-[clamp(4.4rem,12vw,12.5rem)]'>
-								SARVESH
-							</div>
-						</div>
-					</div>
-
-					<div className='mt-12 grid grid-cols-1 gap-8 lg:mt-32 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end'>
-						<div className='max-w-140'>
-							<p className='hero-desc max-w-md font-["Inter",sans-serif] text-base leading-relaxed text-white/70 sm:text-lg'>
-								Building exceptional digital experiences through code, design,
-								and innovation.
-							</p>
-							<div className='mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4'>
-								<Link
-									to='#featuredProjects'
-									className='hero-btn group inline-flex w-full items-center justify-center gap-3 rounded-md border border-[#ff8c42] bg-[#ff8c42] px-6 py-3 font-["Inter",sans-serif] text-sm font-semibold text-black transition-colors duration-200 hover:bg-white hover:text-black sm:w-auto sm:px-7 sm:py-3.5 sm:text-base'
-								>
-									<span>View Work</span>
-									<span className='inline-flex h-5 w-5 items-center justify-center transition-transform duration-200 group-hover:translate-x-1'>
-										→
-									</span>
-								</Link>
-								<Link
-									to='/contacts'
-									className='hero-btn inline-flex w-full items-center justify-center rounded-md border border-white/20 px-6 py-3 font-["Inter",sans-serif] text-sm font-semibold text-white transition-colors duration-200 hover:border-[#ff8c42]/60 hover:bg-[#ff8c42]/10 hover:text-[#ff8c42] sm:w-auto sm:px-7 sm:py-3.5 sm:text-base'
-								>
-									Contacts
-								</Link>
-							</div>
-						</div>
-
-						<div className='flex flex-col justify-end pb-2 lg:items-end'>
-							<div className='w-full max-w-none space-y-2 border-t border-white/10 pt-5 font-["Inter",sans-serif] text-left text-sm sm:space-y-4 sm:pt-6 sm:text-right sm:text-base lg:max-w-55 lg:text-lg'>
-								<div className='hero-role flex items-center justify-start gap-3 text-white/60 sm:justify-end'>
-									<span>Student</span>
-									<span className='h-1.5 w-1.5 rounded-full bg-white/30' />
-								</div>
-								<div className='hero-role flex items-center justify-start gap-3 font-semibold text-[#ff8c42] sm:justify-end'>
-									<span>Designer</span>
-									<span className='h-1.5 w-1.5 rounded-full bg-[#ff8c42]' />
-								</div>
-								<div className='hero-role flex items-center justify-start gap-3 text-white/60 sm:justify-end'>
-									<span>Developer</span>
-									<span className='h-1.5 w-1.5 rounded-full bg-white/30' />
-								</div>
-							</div>
-							<p className='hero-role mt-5 border-t border-white/10 pt-4 font-["JetBrains_Mono",monospace] text-[10px] tracking-[0.22em] text-white/40 sm:mt-7 sm:pt-5 sm:text-xs sm:text-right'>
-								BANGALORE, IN
-							</p>
-						</div>
-					</div>
+			<div className='border-y border-hairline bg-canvas-parchment'>
+				<div className='mx-auto flex w-full max-w-shell flex-col items-center gap-2 px-6 py-3 text-center text-caption text-ink-muted-80 sm:flex-row sm:justify-center sm:gap-6 sm:py-4 lg:px-12'>
+					<span>B.Tech ECE · Amrita Vishwa Vidyapeetham</span>
+					<span
+						className='hidden h-4 w-px bg-hairline sm:block'
+						aria-hidden='true'
+					/>
+					<span>Development Team Lead · bi0sblr</span>
+					<span
+						className='hidden h-4 w-px bg-hairline sm:block'
+						aria-hidden='true'
+					/>
+					<span className='font-code text-caption'>
+						TypeScript · React · Node · Solidity
+					</span>
 				</div>
 			</div>
 		</section>

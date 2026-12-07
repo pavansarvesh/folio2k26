@@ -3,85 +3,102 @@ import { Link } from "react-router-dom";
 
 type Props = {
 	project: Project;
+	tone?: 1 | 2 | 3;
 };
 
-export default function FeaturedProjectCard({ project }: Props) {
+const tones = {
+	1: "bg-surface-tile-1",
+	2: "bg-surface-tile-2",
+	3: "bg-surface-tile-3",
+} as const;
+
+export default function FeaturedProjectCard({ project, tone = 1 }: Props) {
 	const demoHref = project.links.demo;
-	const eyebrow = project.tech.slice(0, 2).join(" / ").toUpperCase();
-	const previewHref = demoHref || "/";
+	const showDemo = Boolean(demoHref && demoHref !== "/");
+	const canPreview = showDemo;
+	const eyebrow = project.tech.slice(0, 2).join(" / ");
 
 	return (
-		<article className='group overflow-hidden rounded-3xl border border-white/10 bg-neutral-950/70 p-5 transition duration-300 hover:border-[#ff8c42]/35 sm:p-7'>
-			<div className='grid items-start gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8'>
-				<div className='min-w-0'>
-					<p className='font-["JetBrains_Mono",monospace] text-xs tracking-[0.24em] text-[#ff8c42]'>
-						{eyebrow}
-					</p>
+		<section className={`${tones[tone]} text-ink`}>
+			<div className='mx-auto flex w-full max-w-article flex-col items-center px-6 py-16 text-center sm:py-section'>
+				<p className='text-caption-strong text-primary'>{eyebrow}</p>
 
-					<Link to={`/projects/${project.slug}`}>
-						<h3 className='mt-3 font-["Space_Grotesk",sans-serif] text-2xl font-bold tracking-tight text-white transition group-hover:text-[#ff8c42] sm:text-3xl lg:text-4xl'>
-							{project.title}
-						</h3>
+				<Link to={`/projects/${project.slug}`} className='mt-3'>
+					<h2 className='font-display-md text-display-md text-ink transition-colors hover:text-primary sm:text-display-lg'>
+						{project.title}
+					</h2>
+				</Link>
+
+				<p className='mt-3 max-w-2xl font-lead-airy text-lead-airy text-ink-muted-80 sm:text-lead'>
+					{project.tagline}
+				</p>
+
+				<div className='mt-6 flex flex-wrap items-center justify-center gap-3'>
+					<Link
+						to={`/projects/${project.slug}`}
+						className='inline-flex items-center justify-center rounded-pill bg-primary px-6 py-3 text-body-base text-on-primary transition-colors hover:bg-primary-focus active:scale-95'
+					>
+						Case study
 					</Link>
-
-					<p className='mt-3 text-lg text-white/65 sm:text-xl'>
-						{project.tagline}
-					</p>
-					<p className='mt-5 max-w-2xl text-sm leading-7 text-white/75 sm:text-base'>
-						{project.description}
-					</p>
-
-					<div className='mt-6 flex flex-wrap gap-2.5'>
-						{project.tech.slice(0, 4).map((tech) => (
-							<span
-								key={tech}
-								className='rounded-full border border-white/10 bg-white/5 px-3 py-1 font-["JetBrains_Mono",monospace] text-[11px] tracking-[0.14em] text-white/65'
-							>
-								{tech}
-							</span>
-						))}
-					</div>
-
-					<div className='mt-8 flex flex-wrap items-center gap-4'>
-						<Link
-							to={`/projects/${project.slug}`}
-							className='inline-flex items-center rounded-md border border-[#ff8c42] bg-[#ff8c42] px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-white'
+					{showDemo ? (
+						<a
+							href={demoHref}
+							target='_blank'
+							rel='noreferrer'
+							className='inline-flex items-center justify-center rounded-pill border border-primary px-6 py-3 text-body-base text-primary transition-colors hover:bg-primary hover:text-on-primary active:scale-95'
 						>
-							View Project
-						</Link>
-						{demoHref ? (
-							<a
-								href={demoHref}
-								target={demoHref.startsWith("http") ? "_blank" : undefined}
-								rel={demoHref.startsWith("http") ? "noreferrer" : undefined}
-								className='inline-flex items-center rounded-md border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-[#ff8c42]/60 hover:bg-[#ff8c42]/10 hover:text-[#ff8c42]'
-							>
-								Open Site
-							</a>
-						) : null}
-					</div>
+							Live site
+						</a>
+					) : null}
 				</div>
 
-				<div className='hidden lg:block rounded-2xl'>
-					<div className='w-full'>
-						<div
-							className='relative h-auto w-full'
-							style={{ aspectRatio: "16 / 10" }}
+				<div className='mt-6 flex max-w-2xl flex-wrap items-center justify-center gap-2'>
+					{project.tech.slice(0, 4).map((tech) => (
+						<span
+							key={tech}
+							className='rounded-pill border border-hairline px-3 py-1 text-caption text-ink-muted-80'
 						>
-							<div className='pointer-events-none absolute left-1/2 top-0 h-225 w-360 origin-top -translate-x-1/2 scale-50'>
-								<iframe
-									src={previewHref}
-									title={`${project.title} preview`}
-									loading='lazy'
-									scrolling='no'
-									referrerPolicy='no-referrer'
-									className='h-full w-full border-0 bg-white'
-								/>
-							</div>
-						</div>
-					</div>
+							{tech}
+						</span>
+					))}
 				</div>
 			</div>
-		</article>
+
+			<div className='mx-auto w-full max-w-article px-6 pb-16 sm:pb-section'>
+				{canPreview ? (
+					<div className='shadow-product overflow-hidden rounded-lg border border-hairline bg-canvas'>
+						<div className='relative aspect-[16/10] w-full'>
+							<iframe
+								src={demoHref}
+								title={`${project.title} preview`}
+								loading='lazy'
+								scrolling='no'
+								referrerPolicy='no-referrer'
+								className='pointer-events-none h-full w-full border-0 bg-canvas'
+							/>
+						</div>
+					</div>
+				) : (
+					<div className='shadow-product overflow-hidden rounded-lg border border-hairline bg-canvas'>
+						<div className='flex items-center gap-2 border-b border-hairline px-4 py-3'>
+							<span className='h-2 w-2 rounded-full bg-hairline' />
+							<span className='h-2 w-2 rounded-full bg-hairline' />
+							<span className='h-2 w-2 rounded-full bg-hairline' />
+							<span className='ml-2 font-code text-fine-print text-ink-muted-48'>
+								pavansarvesh.me
+							</span>
+						</div>
+						<div className='flex aspect-[16/10] flex-col items-center justify-center px-6 text-center'>
+							<p className='font-display-md text-display-md text-ink sm:text-display-lg'>
+								{project.title}
+							</p>
+							<p className='mt-2 text-caption text-primary'>
+								Full-stack · Design · Deployment
+							</p>
+						</div>
+					</div>
+				)}
+			</div>
+		</section>
 	);
 }

@@ -1,267 +1,384 @@
-import SKILLS from "../data/skills";
-import { tools } from "../data/tools";
+import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
+
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+import TableOfContents from "../components/TableOfContents";
+import SKILLS from "../data/skills";
 import { education } from "../data/education";
 import { experiences } from "../data/experience";
-import TableOfContents from "../components/TableOfContents";
+import { tools } from "../data/tools";
 
-const AboutPage = () => {
-	const toolGroups = Array.from(
-		new Map(tools.map((group) => [group.id, group])).values(),
-	);
+const aboutSections = [
+	{ id: "introduction", label: "Overview" },
+	{ id: "education", label: "Education" },
+	{ id: "experience", label: "Experience" },
+	{ id: "skills", label: "Skills" },
+	{ id: "toolkit", label: "Toolkit" },
+];
 
-	const renderTextWithLinks = (text: string) => {
-		const parts = text.split(/(https?:\/\/\S+)/g);
-		return parts.map((part, index) => {
-			if (/^https?:\/\/\S+$/.test(part)) {
-				return (
-					<a
-						key={`link-${index}`}
-						href={part}
-						target='_blank'
-						rel='noreferrer'
-						className='text-[#ff8c42]/90 underline-offset-4 hover:underline'
-					>
-						{part}
-					</a>
-				);
-			}
-
+function renderTextWithLinks(text: string): ReactNode[] {
+	return text.split(/(https?:\/\/\S+)/g).map((part, index) => {
+		if (!/^https?:\/\/\S+$/.test(part)) {
 			return <span key={`text-${index}`}>{part}</span>;
-		});
-	};
-
-	const renderDescription = (description: string) => {
-		const normalized = description.replace(/\r\n/g, "\n").trim();
-		if (!normalized) return null;
-
-		const linesFromNewlines = normalized
-			.split("\n")
-			.map((line) => line.trim())
-			.filter(Boolean);
-
-		const linesFromDashes = normalized
-			.split(/\s+-\s+/g)
-			.map((line) => line.trim())
-			.filter(Boolean);
-
-		const lines =
-			linesFromNewlines.length > 1 ? linesFromNewlines : linesFromDashes;
-
-		if (lines.length <= 1) {
-			return renderTextWithLinks(normalized);
 		}
 
 		return (
-			<ul className='space-y-2'>
-				{lines.map((line, index) => {
-					const cleaned = line.replace(/^[-•]\s*/, "");
-					return (
-						<li key={`${index}-${cleaned.slice(0, 16)}`} className='flex gap-2'>
-							<span className='mt-1 text-white/40' aria-hidden='true'>
-								•
-							</span>
-							<span className='min-w-0'>{renderTextWithLinks(cleaned)}</span>
-						</li>
-					);
-				})}
-			</ul>
+			<a
+				key={`link-${index}`}
+				href={part}
+				target='_blank'
+				rel='noreferrer'
+				className='text-primary underline-offset-4 hover:underline'
+			>
+				{part}
+			</a>
 		);
-	};
+	});
+}
+
+function renderDescription(description: string): ReactNode {
+	const normalized = description.replace(/\r\n/g, "\n").trim();
+	if (!normalized) return null;
+
+	const linesFromNewlines = normalized
+		.split("\n")
+		.map((line) => line.trim())
+		.filter(Boolean);
+	const linesFromDashes = normalized
+		.split(/\s+-\s+/g)
+		.map((line) => line.trim())
+		.filter(Boolean);
+	const lines = linesFromNewlines.length > 1 ? linesFromNewlines : linesFromDashes;
+
+	if (lines.length <= 1) return renderTextWithLinks(normalized);
 
 	return (
-		<div className='min-h-screen bg-neutral-950 text-white'>
+		<ul className='space-y-1'>
+			{lines.map((line, index) => {
+				const cleaned = line.replace(/^[-•]\s*/, "");
+				return (
+					<li key={`${index}-${cleaned.slice(0, 16)}`} className='flex gap-2'>
+						<span className='text-primary' aria-hidden='true'>
+							/
+						</span>
+						<span className='min-w-0'>{renderTextWithLinks(cleaned)}</span>
+					</li>
+				);
+			})}
+		</ul>
+	);
+}
+
+function SectionHeading({
+	number,
+	title,
+	description,
+}: {
+	number: string;
+	title: string;
+	description: string;
+}) {
+	return (
+		<div className='flex gap-4 sm:gap-6'>
+			<span className='pt-1 font-code text-caption text-primary'>{number}</span>
+			<div>
+				<h2 className='font-display text-tagline text-ink'>{title}</h2>
+				<p className='mt-2 max-w-copy text-caption text-ink-muted-48'>
+					{description}
+				</p>
+			</div>
+		</div>
+	);
+}
+
+export default function AboutPage() {
+	const toolGroups = Array.from(
+		new Map(tools.map((group) => [group.id, group])).values(),
+	);
+	const degree = education.find((item) =>
+		item.course.startsWith("B.Tech"),
+	);
+	const currentRole = experiences.find((item) => item.endDate === "Present");
+
+	return (
+		<div id='top' className='min-h-screen bg-canvas text-ink'>
 			<Navbar />
-			<main className='mx-auto max-w-400 px-8 pb-16 pt-32 lg:px-16'>
-				<div className='grid gap-10 md:grid-cols-12 md:items-start'>
-					<div className='md:col-span-9'>
-						<section id='introduction' className='scroll-mt-24'>
-							<div className='inline-flex items-center gap-4 font-["JetBrains_Mono",monospace] text-xs tracking-[0.3em] text-[#ff8c42]'>
-								<span className='h-0.5 w-12 bg-[#ff8c42]' />
-								<span>ABOUT</span>
-							</div>
 
-							<h1 className='bbh-bartle-regular mt-6 text-4xl font-medium leading-[1.02] tracking-tight text-white sm:text-5xl lg:text-6xl'>
-								About ME
-							</h1>
+			<main className='mx-auto w-full max-w-shell px-6 pb-20 pt-28 sm:pt-32 lg:px-12'>
+				<header id='introduction' className='scroll-mt-24'>
+					<div className='flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4'>
+						<p className='font-code text-fine-print uppercase tracking-wide text-ink-muted-48'>
+							About <span className='px-2 text-primary'>/</span> A little context
+						</p>
+						<p className='text-caption text-ink-muted-48'>Bengaluru, India</p>
+					</div>
 
-							<p className='mt-5 text-sm leading-7 text-white/70 sm:mt-6 sm:text-base lg:text-lg'>
-								I’m an Electronics and Computer Engineering student at Amrita
-								Vishwa Vidyapeetham, Bangalore, focused on building reliable
-								systems and products end-to-end. My core focus is backend and
-								smart contract development—designing clean APIs, solid data
-								models, and secure on-chain logic. I also enjoy building
-								polished frontend when it helps ship a complete product.
+					<div className='grid gap-8 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20'>
+						<h1 className='font-display text-statement uppercase text-ink lg:col-span-7'>
+							<span className='block'>Curious by nature.</span>
+							<span className='block text-primary'>Builder by practice.</span>
+						</h1>
+
+						<div className='flex flex-col justify-end lg:col-span-4 lg:col-start-9'>
+							<p className='text-caption-strong text-primary'>The short version</p>
+							<p className='mt-3 text-body-base leading-relaxed text-ink-muted-80'>
+								I study Electronics and Computer Engineering at Amrita
+								Vishwa Vidyapeetham in Bengaluru. Alongside that, I build
+								backend systems, APIs, data models, and smart contracts—and
+								enjoy bringing all the pieces together into complete products.
 							</p>
+							<div className='mt-6 flex flex-wrap gap-x-6 gap-y-3 text-body-base'>
+								<Link
+									to='/projects'
+									className='text-primary transition-colors hover:text-primary-focus'
+								>
+									Explore my work <span aria-hidden='true'>↗</span>
+								</Link>
+								<a
+									href='mailto:pavansarveshr@gmail.com'
+									className='text-ink-muted-80 transition-colors hover:text-primary'
+								>
+									Get in touch <span aria-hidden='true'>↗</span>
+								</a>
+							</div>
+						</div>
+					</div>
+
+					<div className='grid gap-6 border-y border-hairline py-6 sm:grid-cols-3 sm:gap-8'>
+						<div>
+							<p className='font-code text-fine-print uppercase tracking-wide text-ink-muted-48'>
+								Currently studying
+							</p>
+							<p className='mt-2 text-body-strong text-ink'>
+								{degree?.course ?? "Electronics and Computer Engineering"}
+							</p>
+							<p className='mt-1 text-caption text-ink-muted-48'>
+								{degree
+									? `${degree.institute} · ${degree.startDate}–${degree.endDate}`
+									: "Amrita Vishwa Vidyapeetham"}
+							</p>
+						</div>
+						<div>
+							<p className='font-code text-fine-print uppercase tracking-wide text-ink-muted-48'>
+								Community
+							</p>
+							<p className='mt-2 text-body-strong text-ink'>
+								{currentRole?.expTitle ?? "Building with the community"}
+							</p>
+							<p className='mt-1 text-caption text-ink-muted-48'>
+								{currentRole?.company ?? "Bengaluru"}
+							</p>
+						</div>
+						<div>
+							<p className='font-code text-fine-print uppercase tracking-wide text-ink-muted-48'>
+								Interested in
+							</p>
+							<p className='mt-2 text-body-strong text-ink'>
+								Backend · Web3 · Product engineering
+							</p>
+							<p className='mt-1 text-caption text-ink-muted-48'>
+								From first sketch to shipped software
+							</p>
+						</div>
+					</div>
+				</header>
+
+				<div className='mt-12 grid gap-12 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16'>
+					<aside className='hidden lg:block'>
+						<div className='sticky top-24'>
+							<TableOfContents sections={aboutSections} />
+							<p className='mt-8 border-t border-hairline pt-4 text-caption text-ink-muted-48'>
+								A few notes on what I’ve studied, worked on, and like to build.
+							</p>
+						</div>
+					</aside>
+
+					<div className='min-w-0 space-y-16 sm:space-y-20'>
+						<section id='education' className='scroll-mt-24'>
+							<SectionHeading
+								number='01'
+								title='Education'
+								description='The foundation behind the way I think about systems.'
+							/>
+
+							<div className='mt-8'>
+								{education.map((item, index) => (
+									<article
+										key={item.slug}
+										className='grid gap-3 border-t border-hairline py-5 sm:grid-cols-[5rem_minmax(0,1fr)_auto] sm:items-start sm:gap-6'
+									>
+										<p className='font-code text-caption text-primary'>
+											0{index + 1}
+										</p>
+										<div>
+											<h3 className='text-body-strong text-ink'>
+												{item.course}
+											</h3>
+											<p className='mt-1 text-caption text-ink-muted-48'>
+												{item.institute} · {item.location}
+											</p>
+										</div>
+										<p className='text-caption tabular-nums text-ink-muted-48 sm:text-right'>
+											{item.startDate} — {item.endDate}
+										</p>
+									</article>
+								))}
+							</div>
 						</section>
 
-						<section className='mt-10 scroll-mt-24 sm:mt-12' id='education'>
-							<h2 className='text-sm font-medium tracking-widest text-[#ff8c42]/80'>
-								EDUCATION
-							</h2>
-							<div className='mt-4 grid gap-4'>
-								{education.map((edu) => (
-									<div
-										key={`${edu.slug}`}
-										className='rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5'
+						<section id='experience' className='scroll-mt-24'>
+							<SectionHeading
+								number='02'
+								title='Experience'
+								description='Community, collaboration, and learning by doing.'
+							/>
+
+							<div className='mt-8'>
+								{experiences.map((item, index) => (
+									<article
+										key={item.slug}
+										className='grid gap-3 border-t border-hairline py-5 sm:grid-cols-[5rem_minmax(0,1fr)_auto] sm:gap-6'
 									>
-										<div className='flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between'>
-											<div className='min-w-0'>
-												<div className='text-sm font-semibold text-white sm:text-base lg:text-base'>
-													{edu.course}
-												</div>
-												<div className='mt-1 text-xs text-white/70 sm:text-sm lg:text-sm'>
-													<span>{edu.institute},</span>{" "}
-													<span className='font-mono text-white/60'>
-														{edu.location}
+										<p className='font-code text-caption text-primary'>
+											0{index + 1}
+										</p>
+										<div className='min-w-0'>
+											<h3 className='text-body-strong text-ink'>
+												{item.expTitle}
+											</h3>
+											<p className='mt-1 text-caption text-ink-muted-48'>
+												{item.company}
+												{item.location ? ` · ${item.location}` : ""}
+											</p>
+											<div className='mt-3 text-caption leading-relaxed text-ink-muted-80'>
+												{renderDescription(item.description)}
+											</div>
+										</div>
+										<p className='text-caption tabular-nums text-ink-muted-48 sm:text-right'>
+											{item.startDate} — {item.endDate}
+										</p>
+									</article>
+								))}
+							</div>
+						</section>
+
+						<section id='skills' className='scroll-mt-24'>
+							<SectionHeading
+								number='03'
+								title='Skills'
+								description='A broad toolkit, with an interest in how the layers connect.'
+							/>
+
+							<div className='mt-8 grid gap-x-8 sm:grid-cols-2'>
+								{SKILLS.map((group) => (
+									<div
+										key={group.category}
+										className='border-t border-hairline py-5'
+									>
+										<h3 className='text-body-strong text-ink'>
+											{group.category}
+										</h3>
+										<div className='mt-3 flex flex-wrap gap-2'>
+											{group.items.map((skill) => (
+												<span
+													key={skill}
+													className='rounded-pill border border-hairline px-3 py-1 text-caption text-ink-muted-80'
+												>
+													{skill.trim()}
+												</span>
+											))}
+										</div>
+									</div>
+								))}
+							</div>
+						</section>
+
+						<section id='toolkit' className='scroll-mt-24'>
+							<SectionHeading
+								number='04'
+								title='Toolkit'
+								description='The everyday tools and hardware behind the work.'
+							/>
+
+							<div className='mt-8 grid gap-x-8 md:grid-cols-2'>
+								{toolGroups.map((group, groupIndex) => (
+									<section
+										key={group.id}
+										className='border-t border-hairline py-5'
+									>
+										<div className='flex items-baseline justify-between gap-4'>
+											<h3 className='text-body-strong text-ink'>
+												{group.category}
+											</h3>
+											<span className='font-code text-fine-print text-ink-muted-48'>
+												0{groupIndex + 1}
+											</span>
+										</div>
+										<div className='mt-3 divide-y divide-hairline'>
+											{group.tool.map((tool) => (
+												<a
+													key={tool.id}
+													href={tool.link}
+													target='_blank'
+													rel='noreferrer'
+													className='group flex items-center gap-3 py-3'
+												>
+													<span className='flex size-10 shrink-0 items-center justify-center rounded-md border border-hairline'>
+														<img
+															src={tool.iconPath}
+															alt=''
+															className='size-6 object-contain'
+															loading='lazy'
+														/>
 													</span>
-												</div>
-											</div>
-											<div className='shrink-0 whitespace-nowrap text-right text-xs font-mono tabular-nums text-white/60 sm:min-w-42'>
-												{edu.startDate} - {edu.endDate}
-											</div>
-										</div>
-									</div>
-								))}
-							</div>
-						</section>
-
-						<section className='mt-10 scroll-mt-24 sm:mt-12' id='experience'>
-							<h2 className='text-sm font-medium tracking-widest text-[#ff8c42]/80'>
-								EXPERIENCE
-							</h2>
-							<div className='mt-4 grid gap-4'>
-								{experiences.map((experience) => (
-									<div
-										key={`${experience.slug}`}
-										className='rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5'
-									>
-										<div className='flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between'>
-											<div className='min-w-0'>
-												<div className='text-sm font-semibold text-white sm:text-base lg:text-base'>
-													{experience.expTitle}
-												</div>
-												<div className='mt-1 text-xs text-white/70 sm:text-sm lg:text-sm'>
-													<span className='truncate'>{experience.company}</span>
-													{experience.location ? (
-														<>
-															<span className='font-mono text-white/60'>
-																, {experience.location}
-															</span>
-														</>
-													) : null}
-												</div>
-												<div className='mt-3 text-xs text-white/70 sm:text-sm lg:text-sm'>
-													{renderDescription(experience.description)}
-												</div>
-											</div>
-											<div className='shrink-0 whitespace-nowrap text-right text-xs font-mono tabular-nums text-white/60 sm:min-w-42'>
-												{experience.startDate} - {experience.endDate}
-											</div>
-										</div>
-									</div>
-								))}
-							</div>
-						</section>
-
-						<section className='mt-10 scroll-mt-24 sm:mt-12' id='skills'>
-							<h2 className='text-sm font-medium tracking-widest text-[#ff8c42]/80'>
-								SKILLS
-							</h2>
-
-							<div className='mt-4 rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5'>
-								<div className='mt-2 grid gap-3'>
-									{SKILLS.map(({ category, items }) => (
-										<div
-											key={category}
-											className='rounded-xl border border-white/10 bg-neutral-950/40 p-3 sm:p-4'
-										>
-											<div className='text-xs font-medium tracking-widest text-white/80'>
-												{category}
-											</div>
-											<div className='mt-3 flex flex-wrap gap-2 text-xs text-white/70'>
-												{items.map((item) => (
+													<span className='min-w-0 flex-1'>
+														<span className='block truncate text-caption-strong text-ink transition-colors group-hover:text-primary'>
+															{tool.name}
+														</span>
+														<span className='mt-0.5 block truncate text-caption text-ink-muted-48'>
+															{tool.description}
+														</span>
+													</span>
 													<span
-														key={item}
-														className='rounded bg-white/5 px-2 py-1'
+														className='text-caption text-ink-muted-48 transition-colors group-hover:text-primary'
+														aria-hidden='true'
 													>
-														{item}
+														↗
 													</span>
-												))}
-											</div>
+												</a>
+											))}
 										</div>
-									))}
-								</div>
+									</section>
+								))}
 							</div>
 						</section>
-						<section className='mt-10 scroll-mt-24 sm:mt-12' id='toolkit'>
-							<h2 className='text-sm font-medium tracking-widest text-[#ff8c42]/80'>
-								MY TOOLKIT
-							</h2>
 
-							<div className='mt-4 rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5'>
-								<div className='grid gap-5'>
-									{toolGroups.map((group) => (
-										<div
-											key={group.id}
-											className='rounded-2xl border border-white/10 bg-neutral-950/20 p-4 sm:p-5'
-										>
-											<div className='flex items-center justify-between gap-4'>
-												<div className='text-sm font-semibold text-white sm:text-base lg:text-base'>
-													{group.category}
-												</div>
-												<div
-													className='h-px flex-1 bg-white/10'
-													aria-hidden='true'
-												/>
-											</div>
-
-											<div className='mt-4 grid gap-3 sm:mt-5 sm:grid-cols-2'>
-												{group.tool.map((tool) => (
-													<a
-														key={tool.id}
-														href={tool.link}
-														target='_blank'
-														rel='noreferrer'
-														className='group flex items-center gap-4 rounded-xl border border-transparent p-3 transition duration-200 hover:-translate-y-0.5 hover:border-[#ff8c42]/30 hover:bg-white/6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8c42]/30 sm:p-4'
-													>
-														<div className='flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ring-1 ring-white/10 transition group-hover:ring-[#ff8c42]/30'>
-															<img
-																src={tool.iconPath}
-																alt={tool.name}
-																className='h-7 w-7 object-contain'
-																loading='lazy'
-															/>
-														</div>
-
-														<div className='min-w-0'>
-															<div className='truncate text-sm font-semibold text-white transition group-hover:text-[#ff8c42]/90'>
-																{tool.name}
-															</div>
-															<div className='mt-0.5 truncate text-sm text-white/60 transition group-hover:text-[#ff8c42]/80'>
-																{tool.description}
-															</div>
-														</div>
-													</a>
-												))}
-											</div>
-										</div>
-									))}
+						<section className='border-t border-hairline pt-8'>
+							<p className='text-caption-strong text-primary'>Next up</p>
+							<div className='mt-3 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between'>
+								<div>
+									<h2 className='max-w-2xl font-display-md text-display-md text-ink sm:text-display-lg'>
+										Good things happen when thoughtful people build together.
+									</h2>
+									<p className='mt-3 max-w-copy text-body-base text-ink-muted-80'>
+										If you’re working on something useful, I’d love to hear
+										about it.
+									</p>
 								</div>
+								<a
+									href='mailto:pavansarveshr@gmail.com'
+									className='inline-flex w-fit shrink-0 items-center gap-2 rounded-pill bg-primary px-5 py-3 text-body-base text-on-primary transition-colors hover:bg-primary-focus active:scale-95'
+								>
+									Say hello <span aria-hidden='true'>↗</span>
+								</a>
 							</div>
 						</section>
 					</div>
-					<aside className='hidden md:col-span-3 md:block md:justify-self-end md:w-full md:max-w-xs'>
-						<div className='sticky top-24 rounded-2xl border border-white/10 bg-neutral-900/40 p-6'>
-							<TableOfContents />
-						</div>
-					</aside>
 				</div>
 			</main>
+
 			<Footer />
 		</div>
 	);
-};
-
-export default AboutPage;
+}

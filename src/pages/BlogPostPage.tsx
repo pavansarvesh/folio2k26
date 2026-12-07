@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import { blogs } from "../../.velite";
-import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import Navbar from "../components/Navbar";
+import TableOfContents from "../components/TableOfContents";
 import slugify from "../lib/slugify";
 import hljs from "highlight.js/lib/core";
 import bash from "highlight.js/lib/languages/bash";
@@ -13,7 +14,6 @@ import plaintext from "highlight.js/lib/languages/plaintext";
 import python from "highlight.js/lib/languages/python";
 import typescript from "highlight.js/lib/languages/typescript";
 import xml from "highlight.js/lib/languages/xml";
-import TableOfContents from "../components/TableOfContents";
 
 hljs.registerLanguage("bash", bash);
 hljs.registerLanguage("sh", bash);
@@ -47,7 +47,7 @@ function formatDate(dateString: string) {
 
 const BlogPostPage = () => {
 	const { slug } = useParams<{ slug: string }>();
-	const blog = blogs.find((b) => (b.slug ?? slugify(b.title)) === slug);
+	const blog = blogs.find((item) => (item.slug ?? slugify(item.title)) === slug);
 	const contentRef = useRef<HTMLDivElement | null>(null);
 
 	const meta = useMemo(() => {
@@ -61,16 +61,14 @@ const BlogPostPage = () => {
 	const { html, tocSections } = useMemo(() => {
 		if (!blog?.body) return { html: "", tocSections: [] as TocSection[] };
 
-		// Guard for environments without DOM APIs (e.g. SSR).
 		if (typeof window === "undefined" || typeof DOMParser === "undefined") {
 			return { html: blog.body, tocSections: [] as TocSection[] };
 		}
 
 		const doc = new DOMParser().parseFromString(blog.body, "text/html");
-
 		const existing = new Set<string>();
-		doc.querySelectorAll("[id]").forEach((el) => {
-			const id = (el as HTMLElement).id;
+		doc.querySelectorAll("[id]").forEach((element) => {
+			const id = (element as HTMLElement).id;
 			if (id) existing.add(id);
 		});
 
@@ -101,151 +99,128 @@ const BlogPostPage = () => {
 		const root = contentRef.current;
 		if (!root) return;
 
-		root.querySelectorAll("pre code").forEach((el) => {
-			hljs.highlightElement(el as HTMLElement);
+		root.querySelectorAll("pre code").forEach((element) => {
+			hljs.highlightElement(element as HTMLElement);
 		});
 	}, [slug, html]);
 
 	if (!blog) {
 		return (
-			<div
-				id='top'
-				className='relative min-h-screen overflow-hidden bg-neutral-950 text-white'
-			>
-				{/* background */}
-				<div className='pointer-events-none absolute inset-0'>
-					<div className='absolute inset-0 bg-neutral-950' />
-					<div className='absolute inset-0 bg-linear-to-b from-transparent via-neutral-950/10 to-neutral-950/35' />
-				</div>
-
+			<div id='top' className='min-h-screen bg-canvas text-ink'>
 				<Navbar />
-				<main className='blog-shell relative mx-auto max-w-400 px-8 pb-16 pt-32 lg:px-16'>
-					<div className='inline-flex items-center gap-4 font-["JetBrains_Mono",monospace] text-xs tracking-[0.3em] text-[#ff8c42]'>
-						<span className='h-0.5 w-12 bg-[#ff8c42]' />
-						<span>BLOG</span>
-					</div>
-
-					<h1 className='mt-5 text-3xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl'>
-						Blog not found
-					</h1>
-
-					<p className='mt-4 max-w-2xl text-sm leading-7 text-white/70 sm:text-base'>
-						This blog post doesn’t exist (or the link is wrong).
+				<main className='mx-auto w-full max-w-shell px-6 pb-20 pt-28 sm:pt-32 lg:px-12'>
+					<p className='font-code text-fine-print uppercase tracking-wide text-ink-muted-48'>
+						Writing <span className='px-2 text-primary'>/</span> Not found
 					</p>
-
-					<div className='mt-8 flex flex-wrap items-center gap-3'>
-						<Link
-							to='/blogs'
-							className='inline-flex items-center justify-center rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800'
-						>
-							Back to blogs
-						</Link>
-						<Link
-							to='/'
-							className='inline-flex items-center justify-center rounded-full bg-[#ff8c42] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#ff8c42]'
-						>
-							Go home
-						</Link>
-					</div>
+					<h1 className='mt-6 font-display-md text-display-md text-ink sm:text-display-lg'>
+						This page is a blank page.
+					</h1>
+					<p className='mt-4 max-w-copy text-body-base text-ink-muted-80'>
+						The article may have moved, or the link may be incorrect.
+					</p>
+					<Link
+						to='/blogs'
+						className='mt-7 inline-flex items-center gap-2 text-body-base text-primary transition-colors hover:text-primary-focus'
+					>
+						<span aria-hidden='true'>←</span> Back to writing
+					</Link>
 				</main>
-				<div className='relative'>
-					<Footer />
-				</div>
+				<Footer />
 			</div>
 		);
 	}
 
-	return (
-		<div
-			id='top'
-			className='relative min-h-screen overflow-hidden bg-neutral-950 text-white'
-		>
-			{/* background */}
-			<div className='pointer-events-none absolute inset-0'>
-				<div className='absolute inset-0 bg-neutral-950' />
-				<div className='absolute inset-0 bg-linear-to-b from-transparent via-neutral-950/10 to-neutral-950/35' />
-			</div>
+	const postIndex = blogs.findIndex(
+		(item) => (item.slug ?? slugify(item.title)) === slug,
+	);
+	const postNumber = String(postIndex + 1).padStart(2, "0");
 
+	return (
+		<div id='top' className='min-h-screen bg-canvas text-ink'>
 			<Navbar />
 
-			<main className='relative'>
-				<div className='blog-shell'>
-					<header className='mx-auto max-w-400 px-8 pb-6 pt-32 lg:px-16'>
-						<div className='flex flex-col gap-6'>
-							<div className='flex items-center justify-between gap-4'>
-								<Link
-									to='/blogs'
-									className='text-xs tracking-widest text-white/70 hover:text-[#ff8c42]'
-								>
-									← BACK TO BLOGS
-								</Link>
+			<main>
+				<header className='mx-auto w-full max-w-shell px-6 pt-28 sm:pt-32 lg:px-12'>
+					<div className='flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4'>
+						<Link
+							to='/blogs'
+							className='text-caption text-primary transition-colors hover:text-primary-focus'
+						>
+							← All writing
+						</Link>
+						<p className='font-code text-fine-print uppercase tracking-wide text-ink-muted-48'>
+							Note {postNumber}
+						</p>
+					</div>
+
+					<div className='max-w-4xl py-12 sm:py-16 lg:py-20'>
+						<p className='font-code text-caption uppercase tracking-wide text-ink-muted-48'>
+							{meta?.tags[0] ?? "Technology"}
+							<span className='mx-2 text-primary'>/</span>
+							<time dateTime={blog.date}>{meta?.dateText}</time>
+						</p>
+						<h1 className='mt-5 font-display text-display-lg leading-tight text-ink sm:text-hero-display'>
+							{blog.title}
+						</h1>
+
+						{blog.description ? (
+							<p className='mt-6 max-w-3xl font-lead-airy text-lead-airy text-ink-muted-80 sm:text-lead'>
+								{blog.description}
+							</p>
+						) : null}
+
+						{meta?.tags.length ? (
+							<div className='mt-7 flex flex-wrap gap-2'>
+								{meta.tags.map((tag) => (
+									<span
+										key={tag}
+										className='rounded-pill border border-hairline px-3 py-1 text-caption text-ink-muted-80'
+									>
+										{tag}
+									</span>
+								))}
 							</div>
+						) : null}
+					</div>
+				</header>
 
-							<div className='inline-flex items-center gap-4 font-["JetBrains_Mono",monospace] text-xs tracking-[0.3em] text-[#ff8c42]'>
-								<span className='h-0.5 w-12 bg-[#ff8c42]' />
-								<span className='text-[#ff8c42]/80'>BLOG</span>
+				<section className='mx-auto w-full max-w-shell px-6 pb-20 lg:px-12'>
+					<div className='grid gap-10 border-t border-hairline pt-8 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-16'>
+						<article className='min-w-0 max-w-article'>
+							<div
+								className='blog-prose'
+								ref={contentRef}
+								dangerouslySetInnerHTML={{ __html: html }}
+							/>
+
+							<div className='mt-16 border-t border-hairline pt-6'>
+								<p className='text-caption-strong text-primary'>End of note</p>
+								<div className='mt-3 flex flex-wrap items-center justify-between gap-4'>
+									<p className='text-caption text-ink-muted-48'>
+										Thanks for reading.
+									</p>
+									<Link
+										to='/blogs'
+										className='text-body-base text-primary transition-colors hover:text-primary-focus'
+									>
+										More writing <span aria-hidden='true'>→</span>
+									</Link>
+								</div>
 							</div>
+						</article>
 
-							<div className='space-y-3'>
-								<h1 className='bbh-bartle-regular text-4xl font-medium leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-7xl'>
-									{blog.title}
-								</h1>
-
-								{meta ? (
-									<div className='flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-white/60'>
-										<span className='text-white/70'>{meta.dateText}</span>
-										{meta.tags.length ? (
-											<>
-												<span className='text-white/30' aria-hidden='true'>
-													•
-												</span>
-												{meta.tags.map((tag) => (
-													<span
-														key={tag}
-														className='rounded bg-white/5 px-2 py-1'
-													>
-														{tag}
-													</span>
-												))}
-											</>
-										) : null}
-									</div>
-								) : null}
-							</div>
-
-							{blog.description ? (
-								<p className='max-w-3xl text-base leading-7 text-white/70 sm:text-lg'>
-									{blog.description}
-								</p>
-							) : null}
-						</div>
-					</header>
-
-					<section className='mx-auto max-w-400 px-8 pb-14 lg:px-16 sm:pb-16'>
-						<div className='grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start'>
-							<article className='min-w-0 border-t border-white/10 pt-8'>
-								<div
-									className='blog-prose text-white/80'
-									ref={contentRef}
-									dangerouslySetInnerHTML={{ __html: html }}
-								/>
-							</article>
-
-							{tocSections.length ? (
-								<aside className='hidden lg:block'>
-									<div className='sticky top-24 rounded-2xl border border-[#ff8c42]/15 bg-neutral-900/40 p-6 ring-1 ring-[#ff8c42]/10'>
-										<TableOfContents sections={tocSections} />
-									</div>
-								</aside>
-							) : null}
-						</div>
-					</section>
-				</div>
+						{tocSections.length ? (
+							<aside className='hidden lg:block'>
+								<div className='sticky top-24'>
+									<TableOfContents sections={tocSections} />
+								</div>
+							</aside>
+						) : null}
+					</div>
+				</section>
 			</main>
 
-			<div className='relative'>
-				<Footer />
-			</div>
+			<Footer />
 		</div>
 	);
 };

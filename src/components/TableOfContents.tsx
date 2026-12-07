@@ -86,35 +86,31 @@ export default function TableOfContents({
 	};
 
 	return (
-		<nav className='w-full '>
-			<div className='w-full'>
-				<p className='text-xs font-medium tracking-widest text-white/70'>
-					TABLE OF CONTENTS
-				</p>
+		<nav className='w-full'>
+			<p className='text-caption-strong text-ink-muted-48'>On this page</p>
 
-				<ul
-					ref={listRef}
-					className='mt-4 space-y-2 border-l border-white/10 pl-4 text-sm'
-				>
-					{sections.map((section) => (
-						<li key={section.id}>
-							<a
-								href={`#${section.id}`}
-								data-toc-id={section.id}
-								onClick={onJump(section.id)}
-								aria-current={activeId === section.id ? "location" : undefined}
-								className={
-									activeId === section.id
-										? "block font-medium text-[#ff8c42]/90"
-										: "block text-white/60 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8c42]/30"
-								}
-							>
-								{section.label}
-							</a>
-						</li>
-					))}
-				</ul>
-			</div>
+			<ul
+				ref={listRef}
+				className='mt-3 space-y-2 border-l border-hairline pl-4'
+			>
+				{sections.map((section) => (
+					<li key={section.id}>
+						<a
+							href={`#${section.id}`}
+							data-toc-id={section.id}
+							onClick={onJump(section.id)}
+							aria-current={activeId === section.id ? "location" : undefined}
+							className={
+								activeId === section.id
+									? "block text-body-strong text-primary"
+									: "block text-body-base text-ink-muted-48 transition-colors hover:text-ink"
+							}
+						>
+							{section.label}
+						</a>
+					</li>
+				))}
+			</ul>
 		</nav>
 	);
 }

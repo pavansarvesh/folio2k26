@@ -1,99 +1,196 @@
+import { Link } from "react-router-dom";
+
 import Hero from "../components/Hero";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
-import { projects } from "../data/projects";
-import About from "../components/SmallAbout";
 import CodingStats from "../components/CodingStats";
-import LogosMarquee from "../components/LogosMarquee";
-import FeaturedProjectCard from "../components/FeaturedProjectCard";
 import SpotifyRecentlyPlayed from "../components/SpotifyRecentlyPlayed";
+import CaseEvidenceRow from "../components/CaseEvidenceRow";
+import BlogCard from "../components/BlogCard";
+
+import { projects } from "../data/projects";
+import { experiences } from "../data/experience";
+import { blogs } from "../../.velite";
+import slugify from "../lib/slugify";
+
+const latestBlogs = [...blogs]
+	.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+	.slice(0, 2);
 
 const HomePage = () => {
-	const featuredProjects = projects
-		.filter((project) => project.featured)
-		.slice(0, 3);
+	const featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
 
 	return (
-		<div
-			id='top'
-			className='relative min-h-screen overflow-hidden bg-neutral-950 text-white'
-		>
+		<div id='top' className='min-h-screen bg-canvas text-ink'>
 			<Navbar />
 
-			<main className='relative'>
+			<main>
 				<Hero />
-				<div className='hidden sm:block'>
-					<LogosMarquee />
-				</div>
-				<About showKnowMore />
 
-				<section className='mx-auto w-full max-w-400 px-8 py-10 lg:px-16'>
-					<div className='mb-5'>
-						<h2 className='bbh-bartle-regular text-xl font-semibold tracking-tight text-white sm:text-3xl'>
-							Live Stats
-						</h2>
-					</div>
-
-					<div className='grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6'>
-						<div className='flex h-full flex-col rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4 transition hover:border-neutral-700 sm:p-6'>
-							<div className='mb-4 flex items-center justify-between'>
-								<div className='min-w-0'>
-									<h3 className='bbh-bartle-regular truncate text-base font-semibold text-white'>
-										WakaTime
-									</h3>
-									<p className='text-xs text-neutral-500'>Coding stats</p>
+				<div id='selected-work'>
+					<section className='bg-canvas text-ink'>
+						<div className='mx-auto w-full max-w-shell px-6 pb-12 pt-16 sm:pb-12 sm:pt-20 lg:px-12'>
+							<div className='flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between'>
+								<div>
+									<p className='text-caption-strong text-primary'>
+										Selected work
+									</p>
+									<h2 className='mt-3 font-display-md text-display-md text-ink sm:text-display-lg'>
+										Three products, shipped end to end.
+									</h2>
 								</div>
-								<span className='text-xs text-neutral-500'>Last 7 days</span>
+								<Link
+									to='/projects'
+									className='text-body-base text-primary transition-colors hover:text-primary-focus'
+								>
+									All work <span aria-hidden='true'>→</span>
+								</Link>
 							</div>
-							<div className='flex-1'>
-								<CodingStats />
-							</div>
+							<p className='mt-4 max-w-2xl text-body-base text-ink-muted-80'>
+								Each one covers the full path  interface, data model, API, and
+								the details that make it hold up in production.
+							</p>
 						</div>
 
-						<div className='flex h-full flex-col rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4 transition hover:border-neutral-700 sm:p-6'>
-							<div className='mb-4 flex items-center justify-between'>
-								<div className='min-w-0'>
-									<div className='flex items-center gap-2'>
-										<h3 className='bbh-bartle-regular truncate text-base font-semibold text-white'>
-											Spotify
-										</h3>
-									</div>
-									<p className='text-xs text-neutral-500'>Recently played</p>
-								</div>
-								<span className='text-xs text-neutral-500'>
-									Recently played
-								</span>
+						<div className='mx-auto w-full max-w-shell px-6 pb-8 lg:px-12'>
+							{featuredProjects.map((project, index) => (
+								<CaseEvidenceRow
+									key={project.slug}
+									project={project}
+									index={index}
+									hidePreviewOnMobile
+								/>
+							))}
+						</div>
+					</section>
+				</div>
+
+				<section className='bg-canvas'>
+					<div className='mx-auto w-full max-w-shell px-6 py-12 sm:py-20 lg:px-12'>
+						<div className='flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between'>
+							<div>
+								<p className='text-caption-strong text-primary'>Experience</p>
+								<h2 className='mt-3 font-display-md text-display-md text-ink sm:text-display-lg'>
+									Where I’ve worked.
+								</h2>
 							</div>
-							<div className='flex-1'>
+							<Link
+								to='/resume'
+								className='text-body-base text-primary transition-colors hover:text-primary-focus'
+							>
+								Full résumé →
+							</Link>
+						</div>
+
+						<ul className='mt-8 border-t border-hairline'>
+							{experiences.slice(0, 4).map((experience) => (
+								<li
+									key={experience.slug}
+									className='grid gap-2 border-b border-hairline py-5 sm:grid-cols-12 sm:gap-4'
+								>
+									<div className='sm:col-span-7'>
+										<p className='text-body-strong text-ink'>
+											{experience.expTitle}
+										</p>
+										<p className='mt-1 text-caption text-ink-muted-48'>
+											{experience.company}
+											{experience.location ? ` · ${experience.location}` : ""}
+										</p>
+									</div>
+									<div className='sm:col-span-5 sm:text-right'>
+										<p className='text-caption text-ink-muted-48'>
+											{experience.startDate}  {experience.endDate}
+										</p>
+										<p className='mt-1 text-caption text-ink-muted-80'>
+											{experience.description}
+										</p>
+									</div>
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+
+				<section className='bg-canvas-parchment'>
+					<div className='mx-auto w-full max-w-shell px-6 py-12 sm:py-20 lg:px-12'>
+						<div className='max-w-article'>
+							<p className='text-caption-strong text-primary'>Live signals</p>
+							<h2 className='mt-3 font-display-md text-display-md text-ink sm:text-display-lg'>
+								What I’m building with.
+							</h2>
+							<p className='mt-4 text-body-base text-ink-muted-80'>
+								Coding activity and the last track on repeat, pulled from
+								WakaTime and Spotify.
+							</p>
+						</div>
+
+						<div className='mt-8 grid gap-6 md:grid-cols-2'>
+							<div className='rounded-lg border border-hairline bg-canvas p-lg'>
+								<CodingStats />
+							</div>
+							<div className='rounded-lg border border-hairline bg-canvas p-lg'>
 								<SpotifyRecentlyPlayed />
 							</div>
 						</div>
 					</div>
 				</section>
 
-				<section className='mx-auto w-full max-w-400 px-8 py-10 lg:px-16'>
-					<div
-						className='mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between'
-						id='featuredProjects'
-					>
-						<div className='min-w-0'>
-							<h2 className='bbh-bartle-regular text-xl font-semibold tracking-tight text-white sm:text-3xl'>
-								Featured Work
-							</h2>
+				{latestBlogs.length ? (
+					<section className='bg-canvas'>
+						<div className='mx-auto w-full max-w-shell px-6 py-12 sm:py-20 lg:px-12'>
+							<div className='flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between'>
+								<div>
+									<p className='text-caption-strong text-primary'>Writing</p>
+									<h2 className='mt-3 font-display-md text-display-md text-ink sm:text-display-lg'>
+										Notes from the build.
+									</h2>
+								</div>
+								<Link
+									to='/blogs'
+									className='text-body-base text-primary transition-colors hover:text-primary-focus'
+								>
+									All posts →
+								</Link>
+							</div>
+
+							<div className='mt-8 grid gap-6 md:grid-cols-2'>
+								{latestBlogs.map((blog) => (
+									<BlogCard
+										key={blog.slug ?? slugify(blog.title)}
+										blog={blog}
+									/>
+								))}
+							</div>
 						</div>
+					</section>
+				) : null}
 
-						<a
-							href='/projects'
-							className='shrink-0 text-xs text-white/60 underline-offset-4 transition hover:text-[#ff8c42] hover:underline sm:text-sm'
-						>
-							View all
-						</a>
-					</div>
-
-					<div className='grid grid-cols-1 gap-6 sm:gap-8'>
-						{featuredProjects.map((project) => (
-							<FeaturedProjectCard key={project.slug} project={project} />
-						))}
+				<section className='bg-canvas text-ink'>
+					<div className='mx-auto flex w-full max-w-article flex-col items-center px-6 py-12 text-center sm:py-section'>
+						<p className='text-caption-strong text-primary'>Contact</p>
+						<h2 className='mt-3 font-display-md text-display-md text-ink sm:text-display-lg'>
+							Let’s build something that ships.
+						</h2>
+						<p className='mt-4 max-w-copy text-body-base text-ink-muted-80'>
+							Open to full-stack engineering roles and product work. The fastest
+							way to reach me is email.
+						</p>
+						<div className='mt-7 flex flex-col items-center gap-3 sm:flex-row'>
+							<a
+								href='mailto:pavansarveshr@gmail.com'
+								className='inline-flex items-center justify-center rounded-pill bg-primary px-6 py-3 text-body-base text-on-primary transition-colors hover:bg-primary-focus active:scale-95'
+							>
+								Email me
+							</a>
+							<a
+								href='https://www.linkedin.com/in/pavansarvesh/'
+								target='_blank'
+								rel='noreferrer'
+								className='inline-flex items-center justify-center rounded-pill border border-primary px-6 py-3 text-body-base text-primary transition-colors hover:bg-primary hover:text-on-primary active:scale-95'
+							>
+								LinkedIn
+							</a>
+						</div>
 					</div>
 				</section>
 			</main>

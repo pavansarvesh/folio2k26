@@ -4,6 +4,9 @@ import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import ResumeVerifier from "../components/ResumeVerifier";
 
+import SKILLS from "../data/skills";
+import { education } from "../data/education";
+import { experiences } from "../data/experience";
 import { getOnChainResumeHash } from "../lib/getResumeHash";
 import type { OnChainResumeHashResult } from "../lib/getResumeHash";
 import { RESUME_CONTRACT_ADDRESS } from "../lib/resumeContract";
@@ -58,105 +61,282 @@ const ResumePage = () => {
 
 	const onChainBadgeClassName = useMemo(() => {
 		if (onChainLoading) {
-			return "border-white/10 bg-white/5 text-white/70";
+			return "border-hairline bg-canvas-parchment text-ink-muted-48";
 		}
 		if (onChainError || !onChainData) {
-			return "border-rose-500/30 bg-rose-500/10 text-rose-200";
+			return "border-status-danger/30 bg-status-danger/10 text-status-danger";
 		}
-		return "border-[#ff8c42]/30 bg-[#ff8c42]/10 text-[#ff8c42]";
+		return "border-status-success/30 bg-status-success/10 text-status-success";
 	}, [onChainData, onChainError, onChainLoading]);
 
 	return (
-		<div className='min-h-screen bg-neutral-950 text-white'>
+		<div id='top' className='min-h-screen bg-canvas text-ink'>
 			<Navbar />
-			<main className='mx-auto w-full max-w-400 px-8 pb-16 pt-32 lg:px-16'>
-				<div className='inline-flex items-center gap-4 font-["JetBrains_Mono",monospace] text-xs tracking-[0.3em] text-[#ff8c42]'>
-					<span className='h-0.5 w-12 bg-[#ff8c42]' />
-					<span>RESUME</span>
-				</div>
-
-				<h1 className='bbh-bartle-regular mt-6 text-4xl font-medium leading-[1.02] tracking-tight text-white sm:text-5xl'>
-					Resume
-				</h1>
-				<p className='mt-4 max-w-3xl text-sm leading-7 text-white/70 sm:text-base'>
-					Download the latest RESUME and verify it against the on-chain hash.
-				</p>
-
-				<div className='mt-5'>
-					<span
-						className={`inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border px-4 py-2 text-xs font-medium leading-5 whitespace-normal wrap-break-word sm:rounded-full ${onChainBadgeClassName}`}
-					>
-						<span>{onChainBadgeText}</span>
-						<a
-							href={`https://sepolia.etherscan.io/address/${RESUME_CONTRACT_ADDRESS}`}
-							target='_blank'
-							rel='noreferrer'
-							className='whitespace-nowrap underline decoration-white/20 underline-offset-4 hover:text-[#ff8c42] hover:decoration-[#ff8c42]'
-						>
-							View on Etherscan
-						</a>
-					</span>
-				</div>
-
-				<div className='mt-8 rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4 sm:p-6'>
-					<div className='grid gap-4 sm:grid-cols-2'>
-						<div>
-							<h2 className='text-base font-semibold text-white'>
-								How it works
-							</h2>
-							<p className='mt-2 text-sm leading-7 text-white/60'>
-								We compute a SHA-256 hash of the RESUME you upload and compare
-								it to the bytes32 hash stored SEPOLIA Chain.
-							</p>
-						</div>
-						<div>
-							<h2 className='text-base font-semibold text-white'>Steps</h2>
-							<ol className='mt-2 list-decimal space-y-1 pl-5 text-sm text-white/60'>
-								<li>Download the RESUME below.</li>
-								<li>Upload the RESUME in the verifier.</li>
-								<li>See “Verified” if the hashes match.</li>
-							</ol>
-						</div>
+			<main className='mx-auto w-full max-w-shell px-6 pb-20 pt-28 sm:pt-32 lg:px-12'>
+				<header>
+					<div className='flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4'>
+						<p className='font-code text-fine-print uppercase tracking-wide text-ink-muted-48'>
+							Career <span className='px-2 text-primary'>/</span> Résumé
+						</p>
+						<p className='text-caption text-ink-muted-48'>
+							Full-stack engineering · Bengaluru, India
+						</p>
 					</div>
-				</div>
 
-				<div className='mt-10 grid gap-6 lg:grid-cols-12 lg:items-start'>
-					<section className='lg:col-span-5'>
-						<div className='rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4 sm:p-6'>
-							<div className='flex items-center justify-between gap-3'>
-								<div className='min-w-0'>
-									<h2 className='text-base font-semibold text-white'>
-										Download
-									</h2>
-								</div>
-								<span className='inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/70'>
-									PDF
-								</span>
-							</div>
-
-							<div className='mt-5 flex flex-col gap-3 sm:flex-row sm:items-center'>
+					<div className='grid gap-10 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20'>
+						<div className='lg:col-span-7'>
+							<p className='text-caption-strong text-primary'>Profile / 01</p>
+							<h1 className='mt-3 font-display text-statement uppercase text-ink'>
+								<span className='block'>Building across</span>
+								<span className='block text-primary'>the whole stack.</span>
+							</h1>
+							<p className='mt-6 max-w-copy text-body-base leading-relaxed text-ink-muted-80'>
+								I’m a full-stack engineer and Electronics and Computer
+								Engineering student at Amrita Vishwa Vidyapeetham. I work across
+								interfaces, APIs, data models, and on-chain systems to bring
+								complete products to life.
+							</p>
+							<div className='mt-7 flex flex-col gap-3 sm:flex-row'>
 								<a
 									href={RESUME_PATH}
 									download
-									className='inline-flex w-full items-center justify-center rounded-full bg-[#ff8c42] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#ff8c42] sm:w-auto'
+									className='inline-flex w-full items-center justify-center rounded-pill bg-primary px-5 py-3 text-body-base text-on-primary transition-colors hover:bg-primary-focus active:scale-95 sm:w-auto'
 								>
-									Download Resume
+									Download résumé{" "}
+									<span className='ml-2' aria-hidden='true'>
+										↓
+									</span>
 								</a>
 								<a
 									href={RESUME_PATH}
 									target='_blank'
 									rel='noreferrer'
-									className='inline-flex w-full items-center justify-center rounded-full bg-white/10 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/15 sm:w-auto'
+									className='inline-flex w-full items-center justify-center rounded-pill border border-primary px-5 py-3 text-body-base text-primary transition-colors hover:bg-primary hover:text-on-primary active:scale-95 sm:w-auto'
 								>
-									Open Resume
+									Open PDF{" "}
+									<span className='ml-2' aria-hidden='true'>
+										↗
+									</span>
 								</a>
 							</div>
 						</div>
+
+						<aside className='flex flex-col justify-end lg:col-span-4 lg:col-start-9'>
+							<div className='border-t border-hairline pt-5'>
+								<p className='font-code text-fine-print uppercase tracking-wide text-ink-muted-48'>
+									Document integrity
+								</p>
+								<p className='mt-3 text-body-strong text-ink'>
+									SHA-256 proof on Sepolia
+								</p>
+								<p className='mt-2 text-caption leading-relaxed text-ink-muted-80'>
+									Compare the downloaded PDF with the hash recorded on-chain.
+								</p>
+								<div className='mt-4 flex flex-wrap items-center gap-3'>
+									<span
+										className={`inline-flex max-w-full rounded-pill border px-3 py-1.5 text-caption ${onChainBadgeClassName}`}
+									>
+										{onChainBadgeText}
+									</span>
+									<a
+										href={`https://sepolia.etherscan.io/address/${RESUME_CONTRACT_ADDRESS}`}
+										target='_blank'
+										rel='noreferrer'
+										className='text-caption text-primary underline decoration-primary/30 underline-offset-4 hover:text-primary-focus'
+									>
+										View contract ↗
+									</a>
+								</div>
+							</div>
+						</aside>
+					</div>
+
+					<div className='grid grid-cols-3 border-y border-hairline py-5 sm:py-6'>
+						<div>
+							<p className='font-display text-display-md text-ink'>
+								{experiences.length.toString().padStart(2, "0")}
+							</p>
+							<p className='mt-1 text-caption text-ink-muted-48'>
+								Experience entries
+							</p>
+						</div>
+						<div className='border-l border-hairline pl-4 sm:pl-8'>
+							<p className='font-display text-display-md text-ink'>
+								{education.length.toString().padStart(2, "0")}
+							</p>
+							<p className='mt-1 text-caption text-ink-muted-48'>Education</p>
+						</div>
+						<div className='border-l border-hairline pl-4 sm:pl-8'>
+							<p className='font-display text-display-md text-ink'>
+								{SKILLS.length.toString().padStart(2, "0")}
+							</p>
+							<p className='mt-1 text-caption text-ink-muted-48'>Skill areas</p>
+						</div>
+					</div>
+				</header>
+
+				<nav
+					className='flex flex-wrap gap-x-6 gap-y-3 py-6'
+					aria-label='Résumé sections'
+				>
+					<a
+						href='#experience'
+						className='text-caption text-ink-muted-80 hover:text-primary'
+					>
+						01 <span className='ml-1'>Experience</span>
+					</a>
+					<a
+						href='#education'
+						className='text-caption text-ink-muted-80 hover:text-primary'
+					>
+						02 <span className='ml-1'>Education</span>
+					</a>
+					<a
+						href='#skills'
+						className='text-caption text-ink-muted-80 hover:text-primary'
+					>
+						03 <span className='ml-1'>Skills</span>
+					</a>
+					<a
+						href='#verification'
+						className='text-caption text-ink-muted-80 hover:text-primary'
+					>
+						04 <span className='ml-1'>Verification</span>
+					</a>
+				</nav>
+
+				<section
+					id='experience'
+					className='scroll-mt-24 border-t border-hairline pt-8'
+				>
+					<div className='flex flex-wrap items-end justify-between gap-3'>
+						<div>
+							<p className='text-caption-strong text-primary'>
+								01 / Experience
+							</p>
+							<h2 className='mt-2 font-display-md text-display-md text-ink sm:text-display-lg'>
+								Work and contributions.
+							</h2>
+						</div>
+						<p className='text-caption text-ink-muted-48'>
+							{experiences.length.toString().padStart(2, "0")} entries
+						</p>
+					</div>
+
+					<div className='mt-8'>
+						{experiences.map((item) => (
+							<article
+								key={item.slug}
+								className='grid gap-3 border-t border-hairline py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6 sm:py-6'
+							>
+								<p className='font-code text-caption text-primary'>
+									{item.startDate} — {item.endDate}
+								</p>
+								<div className='grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(12rem,0.8fr)] lg:gap-8'>
+									<div>
+										<h3 className='text-body-strong text-ink'>
+											{item.expTitle}
+										</h3>
+										<p className='mt-1 text-caption text-ink-muted-48'>
+											{item.company}
+											{item.location ? ` · ${item.location}` : ""}
+										</p>
+									</div>
+									<p className='whitespace-pre-line text-caption leading-relaxed text-ink-muted-80'>
+										{item.description}
+									</p>
+								</div>
+							</article>
+						))}
+					</div>
+				</section>
+
+				<div className='mt-16 grid gap-16 border-t border-hairline pt-8 lg:grid-cols-12 lg:gap-12'>
+					<section id='education' className='scroll-mt-24 lg:col-span-4'>
+						<p className='text-caption-strong text-primary'>02 / Education</p>
+						<h2 className='mt-2 font-display-md text-display-md text-ink'>
+							Foundations.
+						</h2>
+						<div className='mt-6'>
+							{education.map((item, index) => (
+								<article
+									key={item.slug}
+									className='border-t border-hairline py-5'
+								>
+									<p className='font-code text-caption text-primary'>
+										0{index + 1}
+									</p>
+									<h3 className='mt-3 text-body-strong text-ink'>
+										{item.course}
+									</h3>
+									<p className='mt-1 text-caption text-ink-muted-48'>
+										{item.institute} · {item.location}
+									</p>
+									<p className='mt-2 text-caption text-ink-muted-80'>
+										{item.startDate} — {item.endDate}
+									</p>
+								</article>
+							))}
+						</div>
 					</section>
-					<section className='lg:col-span-7'>
-						<ResumeVerifier onChainData={onChainData} />
+
+					<section id='skills' className='scroll-mt-24 lg:col-span-8'>
+						<p className='text-caption-strong text-primary'>03 / Skills</p>
+						<h2 className='mt-2 font-display-md text-display-md text-ink'>
+							A toolkit across layers.
+						</h2>
+						<div className='mt-6 grid gap-x-8 sm:grid-cols-2'>
+							{SKILLS.map((group) => (
+								<div
+									key={group.category}
+									className='border-t border-hairline py-5'
+								>
+									<h3 className='text-body-strong text-ink'>
+										{group.category}
+									</h3>
+									<div className='mt-3 flex flex-wrap gap-2'>
+										{group.items.map((skill) => (
+											<span
+												key={skill}
+												className='rounded-pill border border-hairline px-3 py-1 text-caption text-ink-muted-80'
+											>
+												{skill.trim()}
+											</span>
+										))}
+									</div>
+								</div>
+							))}
+						</div>
 					</section>
 				</div>
+
+				<section
+					id='verification'
+					className='mt-16 scroll-mt-24 border-t border-hairline pt-8'
+				>
+					<div className='grid gap-8 lg:grid-cols-12 lg:items-start'>
+						<div className='lg:col-span-4'>
+							<p className='text-caption-strong text-primary'>
+								04 / Verification
+							</p>
+							<h2 className='mt-2 font-display-md text-display-md text-ink'>
+								Proof the file is authentic.
+							</h2>
+							<p className='mt-3 text-body-base leading-relaxed text-ink-muted-80'>
+								Upload the PDF to calculate its SHA-256 digest and compare it
+								with the bytes32 hash stored on Sepolia.
+							</p>
+							<ol className='mt-4 list-decimal space-y-1 pl-5 text-caption text-ink-muted-48 marker:text-primary'>
+								<li>Download or open the résumé PDF.</li>
+								<li>Select that same file below.</li>
+								<li>Verify that both hashes match.</li>
+							</ol>
+						</div>
+						<div className='lg:col-span-8'>
+							<ResumeVerifier onChainData={onChainData} />
+						</div>
+					</div>
+				</section>
 			</main>
 			<Footer />
 		</div>

@@ -4,56 +4,38 @@ import Navbar from "../components/Navbar";
 
 export default function NotFoundPage() {
 	return (
-		<div
-			id='top'
-			className='relative min-h-screen overflow-hidden bg-[#0d0d0d] text-white'
-		>
-			<div className='pointer-events-none absolute inset-0'>
-				<div className='absolute -right-24 top-10 h-110 w-110 rounded-full border border-[#ff8c42]/12 sm:h-150 sm:w-150' />
-				<div className='absolute -left-12 bottom-10 h-55 w-55 rounded-full border border-[#ff8c42]/10 sm:h-90 sm:w-90' />
-				<div className='absolute left-[48%] top-[35%] h-2.5 w-2.5 rounded-full bg-[#ff8c42]' />
-			</div>
-
+		<div id='top' className='min-h-screen bg-canvas text-ink'>
 			<Navbar />
 
-			<main className='relative mx-auto flex min-h-[85vh] max-w-400 flex-col justify-center px-8 pb-16 pt-32 lg:px-16'>
-				<div className='inline-flex items-center gap-4 font-["JetBrains_Mono",monospace] text-xs tracking-[0.3em] text-[#ff8c42]'>
-					<span className='h-0.5 w-12 bg-[#ff8c42]' />
-					<span>PAGE NOT FOUND</span>
-				</div>
-
-				<div className='mt-8 font-["Playfair_Display",serif] text-[clamp(4.2rem,12vw,12rem)] font-black uppercase leading-[0.85] tracking-tight text-white'>
-					<div className='relative inline-block'>
-						404
-						<span className='absolute -right-3 top-[28%] h-2.5 w-2.5 rounded-full bg-[#ff8c42]' />
-					</div>
-					<div className='sm:ml-20'>MISSING</div>
-				</div>
-
-				<p className='mt-6 max-w-xl font-["Inter",sans-serif] text-base leading-8 text-white/70 sm:text-lg'>
-					This page is out of bounds. Let’s get you back to the main build and
-					keep exploring.
+			<main className='mx-auto flex min-h-[85vh] w-full max-w-article flex-col justify-center px-6 pb-20 pt-28 text-center sm:pt-32'>
+				<p className='text-caption-strong text-primary'>Page not found</p>
+				<p className='mt-4 font-hero-display text-hero-display text-ink'>
+					404
+				</p>
+				<h1 className='mt-2 font-display-md text-display-md text-ink sm:text-display-lg'>
+					This page is out of bounds.
+				</h1>
+				<p className='mx-auto mt-4 max-w-copy text-body-base text-ink-muted-80'>
+					Let’s get you back to the main build and keep exploring.
 				</p>
 
-				<div className='mt-10 flex flex-wrap items-center gap-3'>
+				<div className='mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row'>
 					<Link
 						to='/'
-						className='inline-flex items-center justify-center rounded-md border border-[#ff8c42] bg-[#ff8c42] px-6 py-3 font-["Inter",sans-serif] text-sm font-semibold text-black transition-colors hover:bg-white'
+						className='inline-flex w-full items-center justify-center rounded-pill bg-primary px-6 py-3 text-body-base text-on-primary transition-colors hover:bg-primary-focus active:scale-95 sm:w-auto'
 					>
-						Go Home
+						Go home
 					</Link>
 					<Link
 						to='/contacts'
-						className='inline-flex items-center justify-center rounded-md border border-white/20 px-6 py-3 font-["Inter",sans-serif] text-sm font-semibold text-white transition-colors hover:border-[#ff8c42]/60 hover:bg-[#ff8c42]/10 hover:text-[#ff8c42]'
+						className='inline-flex w-full items-center justify-center rounded-pill border border-primary px-6 py-3 text-body-base text-primary transition-colors hover:bg-primary hover:text-on-primary active:scale-95 sm:w-auto'
 					>
-						Contacts
+						Contact
 					</Link>
 				</div>
 			</main>
 
-			<div className='relative'>
-				<Footer />
-			</div>
+			<Footer />
 		</div>
 	);
 }

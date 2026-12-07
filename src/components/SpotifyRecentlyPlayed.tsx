@@ -60,79 +60,59 @@ export default function SpotifyRecentlyPlayed() {
 	}, []);
 
 	if (error) {
-		return <p className='text-sm text-neutral-500'>Spotify unavailable.</p>;
+		return <p className='text-caption text-ink-muted-48'>Spotify unavailable.</p>;
 	}
 
 	if (!track) {
-		return <p className='text-sm text-neutral-500'>Loading…</p>;
+		return <p className='text-caption text-ink-muted-48'>Loading…</p>;
 	}
 
 	return (
 		<div className='flex h-full flex-col gap-4'>
-			<div className='rounded-xl border border-neutral-800 bg-neutral-900/30 p-4'>
-				<div className='flex items-center gap-6'>
-					<img
-						src={track.image}
-						alt={track.name}
-						className='h-20 w-20 shrink-0 rounded-xl border border-white/10 object-cover sm:h-28 sm:w-28'
-						loading='lazy'
-						decoding='async'
-					/>
+			<div className='flex items-center gap-4'>
+				<img
+					src={track.image}
+					alt={track.name}
+					className='h-20 w-20 shrink-0 rounded-sm border border-hairline object-cover sm:h-24 sm:w-24'
+					loading='lazy'
+					decoding='async'
+				/>
 
-					<div className='min-w-0'>
-						<p className='bbh-bartle-regular truncate text-xl font-semibold leading-tight text-white'>
-							{track.name}
-						</p>
-						<p className='mt-2 truncate text-sm text-neutral-300'>
-							{track.artists.slice(0, 2).join(", ")}
-						</p>
-						<p className='truncate text-sm text-neutral-500'>
-							Album · {track.album}
-						</p>
-					</div>
+				<div className='min-w-0'>
+					<p className='truncate text-body-strong text-ink'>{track.name}</p>
+					<p className='mt-1 truncate text-caption text-ink-muted-80'>
+						{track.artists.slice(0, 2).join(", ")}
+					</p>
+					<p className='truncate text-caption text-ink-muted-48'>
+						Album · {track.album}
+					</p>
 				</div>
 			</div>
 
-			<div className='mt-auto'>
-				<div
-					className={
-						SPOTIFY_PROFILE_URL
-							? "grid grid-cols-1 gap-2 sm:grid-cols-2"
-							: "grid grid-cols-1"
-					}
+			<div className='mt-auto flex flex-col gap-2 sm:flex-row'>
+				<a
+					href={track.url}
+					target='_blank'
+					rel='noreferrer'
+					className='inline-flex w-full items-center justify-center gap-2 rounded-md border border-divider-soft bg-surface-pearl px-3 py-2 text-caption text-ink-muted-80 transition-colors hover:text-primary'
+					aria-label={`Open ${track.name} on Spotify`}
 				>
+					<img src='/marqueeLogo/spotify.png' alt='' className='h-4 w-4' />
+					Play on Spotify
+				</a>
+
+				{SPOTIFY_PROFILE_URL ? (
 					<a
-						href={track.url}
+						href={SPOTIFY_PROFILE_URL}
 						target='_blank'
 						rel='noreferrer'
-						className='inline-flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-700 bg-neutral-900/40 px-3 py-2 text-xs font-semibold text-neutral-200 transition hover:bg-neutral-800/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-600 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950'
-						aria-label={`Open ${track.name} on Spotify`}
+						className='inline-flex w-full items-center justify-center gap-2 rounded-md border border-divider-soft bg-surface-pearl px-3 py-2 text-caption text-ink-muted-80 transition-colors hover:text-primary'
+						aria-label='Follow me on Spotify'
 					>
-						<img
-							src='/marqueeLogo/spotify.png'
-							alt='Spotify'
-							className='h-4 w-4'
-						/>
-						Play On Spotify
+						<img src='/marqueeLogo/spotify.png' alt='' className='h-4 w-4' />
+						My profile
 					</a>
-
-					{SPOTIFY_PROFILE_URL ? (
-						<a
-							href={SPOTIFY_PROFILE_URL}
-							target='_blank'
-							rel='noreferrer'
-							className='inline-flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-700 bg-neutral-900/40 px-3 py-2 text-xs font-semibold text-neutral-200 transition hover:bg-neutral-800/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-600 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950'
-							aria-label='Follow me on Spotify'
-						>
-							<img
-								src='/marqueeLogo/spotify.png'
-								alt='Spotify'
-								className='h-4 w-4'
-							/>
-							My Profile
-						</a>
-					) : null}
-				</div>
+				) : null}
 			</div>
 		</div>
 	);

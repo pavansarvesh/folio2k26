@@ -100,83 +100,86 @@ function DiscordIcon({ className }: IconProps) {
 export default function SocialsPage() {
 	const mailtoHref = `mailto:${SOCIAL.gmail}`;
 
-	const links: Array<{ label: string; href: string; icon: React.ReactNode }> = [
+	const links: Array<{
+		label: string;
+		handle: string;
+		href: string;
+		icon: React.ReactNode;
+	}> = [
 		{
 			label: "GitHub",
+			handle: "github.com/pavansarvesh",
 			href: SOCIAL.github,
 			icon: <GithubIcon className='h-5 w-5' />,
 		},
-		{ label: "X", href: SOCIAL.x, icon: <XIcon className='h-5 w-5' /> },
 		{
 			label: "LinkedIn",
+			handle: "linkedin.com/in/pavansarvesh",
 			href: SOCIAL.linkedin,
-			icon: <LinkedInIcon className='h-6 w-6' />,
+			icon: <LinkedInIcon className='h-5 w-5' />,
 		},
 		{
-			label: "Gmail",
+			label: "Email",
+			handle: SOCIAL.gmail,
 			href: mailtoHref,
-			icon: <GmailIcon className='h-6 w-6' />,
+			icon: <GmailIcon className='h-5 w-5' />,
+		},
+		{
+			label: "X",
+			handle: "@pavansarveshr",
+			href: SOCIAL.x,
+			icon: <XIcon className='h-5 w-5' />,
 		},
 		{
 			label: "Discord",
+			handle: "Discord profile",
 			href: SOCIAL.discord,
 			icon: <DiscordIcon className='h-5 w-5' />,
 		},
 	].filter((l) => Boolean(l.href));
 
 	return (
-		<div
-			id='top'
-			className='relative min-h-screen overflow-hidden bg-neutral-950 text-white'
-		>
-			{/* background */}
-			<div className='pointer-events-none absolute inset-0'>
-				<div className='absolute inset-0 bg-neutral-950' />
-				<div className='absolute inset-0 bg-linear-to-b from-transparent via-neutral-950/10 to-neutral-950/35' />
-			</div>
-
+		<div id='top' className='min-h-screen bg-canvas-parchment text-ink'>
 			<Navbar />
 
-			<main className='relative mx-auto max-w-400 px-8 pb-16 pt-32 lg:px-16'>
-				<div className='inline-flex items-center gap-4 font-["JetBrains_Mono",monospace] text-xs tracking-[0.3em] text-[#ff8c42]'>
-					<span className='h-0.5 w-12 bg-[#ff8c42]' />
-					<span>CONTACTS</span>
-				</div>
+			<main>
+				<section className='mx-auto w-full max-w-shell px-6 pb-16 pt-28 sm:pt-32 lg:px-12'>
+					<p className='text-caption-strong text-primary'>Contact</p>
+					<h1 className='mt-3 font-display-md text-display-md text-ink sm:text-display-lg'>
+						Let’s talk
+					</h1>
+					<p className='mt-5 max-w-2xl text-body-base text-ink-muted-80'>
+						Open to full-stack engineering roles, freelance product work, and
+						conversations about web3. Email is the fastest way to reach me.
+					</p>
 
-				<h1 className='bbh-bartle-regular mt-6 max-w-5xl wrap-break-word text-4xl font-medium leading-[1.02] tracking-tight text-white sm:text-7xl'>
-					Contacts
-				</h1>
-
-				<p className='mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg'>
-					Stay connected and follow my journey on social media for updates,
-					projects, and more.
-				</p>
-
-				<div className='mt-10 rounded-2xl border border-white/10 bg-white/5 p-6'>
-					<div className='grid gap-3 sm:grid-cols-2 lg:grid-cols-3'>
+					<div className='mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
 						{links.map((link) => (
 							<a
 								key={link.label}
 								href={link.href}
 								target={link.href.startsWith("http") ? "_blank" : undefined}
 								rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-								className='group flex items-center gap-3 rounded-xl border border-white/10 bg-neutral-950/20 px-4 py-4 transition hover:border-[#ff8c42]/40 hover:text-[#ff8c42] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8c42]/30'
+								className='group flex items-center gap-4 rounded-lg border border-hairline bg-canvas p-lg transition-colors hover:border-primary/40'
 							>
-								<span className='text-white/80 transition group-hover:text-[#ff8c42]'>
+								<span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-canvas-parchment text-ink-muted-80 transition-colors group-hover:text-primary'>
 									{link.icon}
 								</span>
-								<span className='text-sm font-medium text-white/80 transition group-hover:text-[#ff8c42]'>
-									{link.label}
+								<span className='min-w-0'>
+									<span className='block text-body-strong text-ink transition-colors group-hover:text-primary'>
+										{link.label}
+									</span>
+									<span className='mt-0.5 block truncate text-caption text-ink-muted-48'>
+										{link.handle}
+									</span>
 								</span>
 							</a>
 						))}
 					</div>
-				</div>
+				</section>
 			</main>
 
-			<div className='relative'>
-				<Footer />
-			</div>
+			<Footer />
 		</div>
 	);
 }
