@@ -11,19 +11,18 @@ export default async function handler(
 			"public, s-maxage=300, stale-while-revalidate=900"
 		);
 
-		const apiKey = process.env.WAKATIME_API_KEY;
+		const oauthToken = process.env.WAKATIME_OAUTH_TOKEN;
 
-		if (!apiKey) {
+		if (!oauthToken) {
 			res.setHeader("Cache-Control", "no-store");
-			return res.status(500).json({ error: "Missing WAKATIME_API_KEY" });
+			return res.status(500).json({ error: "Missing WAKATIME_OAUTH_TOKEN" });
 		}
 
 		const response = await fetch(
 			"https://wakatime.com/api/v1/users/current/stats/last_7_days",
 			{
 				headers: {
-					Authorization:
-						"Basic " + Buffer.from(`${apiKey}:`).toString("base64"),
+					Authorization: `Bearer ${oauthToken}`,
 				},
 			}
 		);

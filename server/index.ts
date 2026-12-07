@@ -11,19 +11,18 @@ app.get("/api/wakatime", async (_req, res) => {
 	try {
 		res.setHeader("Cache-Control", "public, max-age=60");
 
-		const wakatime_apiKey = process.env.WAKATIME_API_KEY;
+		const oauthToken = process.env.WAKATIME_OAUTH_TOKEN;
 
-		if (!wakatime_apiKey) {
+		if (!oauthToken) {
 			res.setHeader("Cache-Control", "no-store");
-			return res.status(500).json({ error: "Missing WAKATIME_API_KEY" });
+			return res.status(500).json({ error: "Missing WAKATIME_OAUTH_TOKEN" });
 		}
 
 		const response = await fetch(
 			"https://wakatime.com/api/v1/users/current/stats/last_7_days",
 			{
 				headers: {
-					Authorization:
-						"Basic " + Buffer.from(wakatime_apiKey).toString("base64"),
+					Authorization: `Bearer ${oauthToken}`,
 				},
 			}
 		);

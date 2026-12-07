@@ -110,9 +110,10 @@ node --loader ts-node/esm server/index.ts
 ## Environment Variables
 
 Create a `.env` file in the project root for local development (used by `server/index.ts`).
+For WakaTime, use a personal OAuth access token from [wakatime.com/oauth](https://wakatime.com/oauth), not a plugin API key. Set `WAKATIME_OAUTH_TOKEN` in the local `.env` and in Vercel's environment variables.
 
 ```bash
-WAKATIME_API_KEY=your_wakatime_api_key
+WAKATIME_OAUTH_TOKEN=your_personal_oauth_access_token
 
 SPOTIFY_CLIENT_ID=your_spotify_client_id
 SPOTIFY_CLIENT_SECRET=your_spotify_client_secret
