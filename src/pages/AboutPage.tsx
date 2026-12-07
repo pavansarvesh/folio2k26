@@ -49,7 +49,8 @@ function renderDescription(description: string): ReactNode {
 		.split(/\s+-\s+/g)
 		.map((line) => line.trim())
 		.filter(Boolean);
-	const lines = linesFromNewlines.length > 1 ? linesFromNewlines : linesFromDashes;
+	const lines =
+		linesFromNewlines.length > 1 ? linesFromNewlines : linesFromDashes;
 
 	if (lines.length <= 1) return renderTextWithLinks(normalized);
 
@@ -96,9 +97,7 @@ export default function AboutPage() {
 	const toolGroups = Array.from(
 		new Map(tools.map((group) => [group.id, group])).values(),
 	);
-	const degree = education.find((item) =>
-		item.course.startsWith("B.Tech"),
-	);
+	const degree = education.find((item) => item.course.startsWith("B.Tech"));
 	const currentRole = experiences.find((item) => item.endDate === "Present");
 
 	return (
@@ -128,7 +127,7 @@ export default function AboutPage() {
 							<p className='mt-3 text-body-base leading-relaxed text-ink-muted-80'>
 								I study Electronics and Computer Engineering at Amrita Vishwa
 								Vidyapeetham in Bengaluru. Alongside that, I build backend
-								systems, APIs, data models, and smart contracts—and enjoy
+								systems, APIs, data models, and smart contracts and enjoy
 								bringing all the pieces together into complete products.
 							</p>
 							<div className='mt-6 flex flex-wrap gap-x-6 gap-y-3 text-body-base'>
@@ -223,7 +222,7 @@ export default function AboutPage() {
 											</p>
 										</div>
 										<p className='text-caption tabular-nums text-ink-muted-48 sm:text-right'>
-											{item.startDate} — {item.endDate}
+											{item.startDate} {item.endDate}
 										</p>
 									</article>
 								))}
@@ -259,7 +258,7 @@ export default function AboutPage() {
 											</div>
 										</div>
 										<p className='text-caption tabular-nums text-ink-muted-48 sm:text-right'>
-											{item.startDate} — {item.endDate}
+											{item.startDate} {item.endDate}
 										</p>
 									</article>
 								))}

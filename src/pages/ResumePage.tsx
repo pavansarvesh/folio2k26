@@ -230,7 +230,7 @@ const ResumePage = () => {
 								className='grid gap-3 border-t border-hairline py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6 sm:py-6'
 							>
 								<p className='font-code text-caption text-primary'>
-									{item.startDate} — {item.endDate}
+									{item.startDate} {item.endDate}
 								</p>
 								<div className='grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(12rem,0.8fr)] lg:gap-8'>
 									<div>
@@ -273,7 +273,7 @@ const ResumePage = () => {
 										{item.institute} · {item.location}
 									</p>
 									<p className='mt-2 text-caption text-ink-muted-80'>
-										{item.startDate} — {item.endDate}
+										{item.startDate} {item.endDate}
 									</p>
 								</article>
 							))}
