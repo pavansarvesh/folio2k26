@@ -143,24 +143,24 @@ export default function SocialsPage() {
 			<Navbar />
 
 			<main>
-				<section className='mx-auto w-full max-w-shell px-6 pb-16 pt-28 sm:pt-32 lg:px-12'>
+				<section className='mx-auto w-full max-w-shell px-6 pb-12 pt-24 sm:pb-16 sm:pt-28 lg:px-12 lg:pt-32'>
 					<p className='text-caption-strong text-primary'>Contact</p>
 					<h1 className='mt-3 font-display-md text-display-md text-ink sm:text-display-lg'>
 						Let’s talk
 					</h1>
 					<p className='mt-5 max-w-2xl text-body-base text-ink-muted-80'>
-						Open to full-stack engineering roles, freelance product work, and
+						Open to Full Stack engineering roles, freelance product work, and
 						conversations about web3. Email is the fastest way to reach me.
 					</p>
 
-					<div className='mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+					<div className='mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3'>
 						{links.map((link) => (
 							<a
 								key={link.label}
 								href={link.href}
 								target={link.href.startsWith("http") ? "_blank" : undefined}
 								rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-								className='group flex items-center gap-4 rounded-lg border border-hairline bg-canvas p-lg transition-colors hover:border-primary/40'
+								className='group flex min-h-20 items-center gap-4 border-t border-hairline py-4 transition-colors hover:border-primary/40 sm:min-h-0 sm:rounded-lg sm:border sm:bg-canvas sm:p-lg'
 							>
 								<span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-canvas-parchment text-ink-muted-80 transition-colors group-hover:text-primary'>
 									{link.icon}

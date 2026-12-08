@@ -125,10 +125,10 @@ const HomePage = () => {
 						</div>
 
 						<div className='mt-8 grid gap-6 md:grid-cols-2'>
-							<div className='rounded-lg border border-hairline bg-canvas p-lg'>
+							<div className='min-w-0 rounded-lg border border-hairline bg-canvas p-lg'>
 								<CodingStats />
 							</div>
-							<div className='rounded-lg border border-hairline bg-canvas p-lg'>
+							<div className='min-w-0 rounded-lg border border-hairline bg-canvas p-lg'>
 								<SpotifyRecentlyPlayed />
 							</div>
 						</div>
@@ -172,7 +172,7 @@ const HomePage = () => {
 							Let’s build something that ships.
 						</h2>
 						<p className='mt-4 max-w-copy text-body-base text-ink-muted-80'>
-							Open to full-stack engineering roles and product work. The fastest
+							Open to Full Stack engineering roles and product work. The fastest
 							way to reach me is email.
 						</p>
 						<div className='mt-7 flex flex-col items-center gap-3 sm:flex-row'>

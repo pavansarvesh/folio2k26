@@ -123,7 +123,7 @@
   --text-wordmark--line-height: 0.86;
   --text-wordmark--letter-spacing: -0.045em;
   --text-wordmark--font-weight: 600;
-  --text-statement: clamp(2rem, 4vw, 3.25rem);
+  --text-statement: clamp(2rem, 5vw, 4rem);
   --text-statement--line-height: 0.98;
   --text-statement--letter-spacing: -0.03em;
   --text-statement--font-weight: 600;
@@ -169,6 +169,20 @@
 
   /* The single product shadow in the system  imagery only */
   --shadow-product: 3px 5px 30px 0 rgba(0, 0, 0, 0.22);
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --text-statement: clamp(1.5rem, 7vw, 1.75rem);
+    --text-wordmark--line-height: 0.9;
+    --text-statement--line-height: 1.08;
+    --text-display-md: clamp(1.75rem, 8vw, 2.125rem);
+    --text-display-md--line-height: 1.16;
+    --text-display-lg: clamp(2rem, 9vw, 2.5rem);
+    --text-display-lg--line-height: 1.08;
+    --text-lead-airy: clamp(1.25rem, 5.5vw, 1.5rem);
+    --text-lead-airy--line-height: 1.35;
+  }
 }
 
 /* Dark mode counterpart. Uses :root[data-theme="dark"] so it wins over the

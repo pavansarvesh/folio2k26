@@ -114,3 +114,12 @@
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-hairline);
 }
+
+.section-jump-nav {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.section-jump-nav::-webkit-scrollbar {
+  display: none;
+}

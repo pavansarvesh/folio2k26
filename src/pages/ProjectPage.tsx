@@ -3,6 +3,7 @@ import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import TableOfContents from "../components/TableOfContents";
 import CasePreview from "../components/CasePreview";
+import SectionJumpNav from "../components/SectionJumpNav";
 import {
 	projectCaseNumber,
 	projectFocus,
@@ -62,7 +63,7 @@ export default function ProjectPage() {
 			<div id='top' className='min-h-screen bg-canvas text-ink'>
 				<Navbar />
 
-				<main className='mx-auto w-full max-w-shell px-6 pb-20 pt-28 sm:pt-32 lg:px-12'>
+				<main className='mx-auto w-full max-w-shell px-6 pb-16 pt-24 sm:pb-20 sm:pt-28 lg:px-12 lg:pt-32'>
 					<p className='text-caption-strong text-primary'>Project</p>
 					<h1 className='mt-3 font-display-md text-display-md text-ink sm:text-display-lg'>
 						Project not found
@@ -97,7 +98,7 @@ export default function ProjectPage() {
 			<Navbar />
 
 			<main>
-				<header className='mx-auto w-full max-w-shell px-6 pb-10 pt-28 sm:pt-32 lg:px-12'>
+				<header className='mx-auto w-full max-w-shell px-6 pb-8 pt-24 sm:pb-10 sm:pt-28 lg:px-12 lg:pt-32'>
 					<Link
 						to='/projects'
 						className='text-caption text-primary transition-colors hover:text-primary-focus'
@@ -156,7 +157,7 @@ export default function ProjectPage() {
 						</div>
 					) : null}
 
-					<dl className='mt-8 grid gap-4 border-y border-hairline py-5 sm:grid-cols-2 lg:grid-cols-4'>
+					<dl className='mt-8 grid grid-cols-2 gap-x-4 gap-y-5 border-y border-hairline py-5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4'>
 						<div>
 							<dt className='text-caption text-ink-muted-48'>Role</dt>
 							<dd className='mt-1 text-body-strong text-ink'>
@@ -187,6 +188,10 @@ export default function ProjectPage() {
 						</div>
 					</dl>
 				</header>
+
+				<div className='mx-auto w-full max-w-shell px-6 lg:hidden lg:px-12'>
+					<SectionJumpNav sections={tocSections} label='Project sections' />
+				</div>
 
 				<section className='mx-auto w-full max-w-article px-6 pb-12'>
 					<CasePreview project={project} />

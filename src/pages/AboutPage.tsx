@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import TableOfContents from "../components/TableOfContents";
+import SectionJumpNav from "../components/SectionJumpNav";
 import SKILLS from "../data/skills";
 import { education } from "../data/education";
 import { experiences } from "../data/experience";
@@ -104,7 +105,7 @@ export default function AboutPage() {
 		<div id='top' className='min-h-screen bg-canvas text-ink'>
 			<Navbar />
 
-			<main className='mx-auto w-full max-w-shell px-6 pb-20 pt-28 sm:pt-32 lg:px-12'>
+			<main className='mx-auto w-full max-w-shell px-6 pb-16 pt-24 sm:pb-20 sm:pt-28 lg:px-12 lg:pt-32'>
 				<header id='introduction' className='scroll-mt-24'>
 					<div className='flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4'>
 						<p className='font-code text-fine-print uppercase tracking-wide text-ink-muted-48'>
@@ -186,7 +187,11 @@ export default function AboutPage() {
 					</div>
 				</header>
 
-				<div className='mt-12 grid gap-12 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16'>
+				<div className='mt-8 lg:hidden'>
+					<SectionJumpNav sections={aboutSections} label='About page sections' />
+				</div>
+
+				<div className='mt-10 grid gap-12 lg:mt-12 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16'>
 					<aside className='hidden lg:block'>
 						<div className='sticky top-24'>
 							<TableOfContents sections={aboutSections} />
@@ -196,7 +201,7 @@ export default function AboutPage() {
 						</div>
 					</aside>
 
-					<div className='min-w-0 space-y-16 sm:space-y-20'>
+					<div className='min-w-0 space-y-12 sm:space-y-20'>
 						<section id='education' className='scroll-mt-24'>
 							<SectionHeading
 								number='01'

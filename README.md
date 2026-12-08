@@ -7,7 +7,7 @@ opencode -s ses_daf130e1cffe53Wb4ofOEdSRYj
 
   <p>Personal portfolio site built with React + TypeScript + Vite.</p>
 
-  <img src="public/og.png" width="1000" alt="Pavan Sarvesh  full-stack engineer" />
+  <img src="public/og.png" width="1000" alt="Pavan Sarvesh  Full Stack engineer" />
 </div>
 
 ## Contents
@@ -109,8 +109,13 @@ node --loader ts-node/esm server/index.ts
 
 ## Environment Variables
 
-Create a `.env` file in the project root for local development (used by `server/index.ts`).
-For WakaTime, use a personal OAuth access token from [wakatime.com/oauth](https://wakatime.com/oauth), not a plugin API key. Set `WAKATIME_OAUTH_TOKEN` in the local `.env` and in Vercel's environment variables.
+Copy `.env.example` to `.env` in the project root for local development (used by `server/index.ts` and Vite):
+
+```bash
+cp .env.example .env
+```
+
+For WakaTime, use a **personal OAuth access token** from [wakatime.com/oauth](https://wakatime.com/oauth), not a plugin API key (`WAKATIME_API_KEY` / `waka_...` keys are rejected with `403` on the stats endpoint). Set `WAKATIME_OAUTH_TOKEN` in `.env` (and restart `server/index.ts` after changing `.env`) as well as in Vercel's environment variables.
 
 ```bash
 WAKATIME_OAUTH_TOKEN=your_personal_oauth_access_token

@@ -29,7 +29,7 @@ export const experiences: Experience[] = [
 	},
 	{
 		slug: "fullstack-developer",
-		expTitle: "Full-stack Developer",
+		expTitle: "Full Stack Developer",
 		company: "Team bi0sblr",
 		location: "Bengaluru, Karnataka",
 		description:

@@ -381,6 +381,12 @@ SF Pro is Apple's proprietary system font. When building off-system:
 - **Column patterns:** 3 to 5 column utility card grid on store/accessories; 2-column side-by-side tiles on homepage occasional sections; single-column centered stack on product tile heroes.
 - **Gutters:** 20–24px between cards in a utility grid.
 
+### Mobile adaptation
+- Keep page gutters consistent and let complex desktop grids collapse into a clear single-column reading flow.
+- Scale display typography and tighten its line-height at phone widths; preserve the 17px body size for comfortable reading.
+- Use horizontally scrollable, labeled section links for long pages rather than wrapping a dense table of contents into extra rows.
+- Keep media proportional, controls comfortably tappable, and content free of horizontal overflow.
+
 ### Whitespace Philosophy
 Apple's whitespace is the product's pedestal. Every tile begins with at least 64px of air above its headline and 48–64px below. Product renders are never crowded; the nearest content to a product image is at least 40px away. The footer is the only area that breaks this  there, Apple goes deliberately dense to make the full information architecture visible at a glance.
 

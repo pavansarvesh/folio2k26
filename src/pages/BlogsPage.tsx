@@ -26,7 +26,7 @@ const BlogsPage = () => {
 			<Navbar />
 
 			<main>
-				<header className='mx-auto w-full max-w-shell px-6 pt-28 sm:pt-32 lg:px-12'>
+				<header className='mx-auto w-full max-w-shell px-6 pt-24 sm:pt-28 lg:px-12 lg:pt-32'>
 					<div className='flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4'>
 						<p className='font-code text-fine-print uppercase tracking-wide text-ink-muted-48'>
 							Writing <span className='px-2 text-primary'>/</span> Field notes
@@ -37,7 +37,7 @@ const BlogsPage = () => {
 						</p>
 					</div>
 
-					<div className='grid gap-8 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20'>
+					<div className='grid gap-6 py-10 sm:gap-8 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20'>
 						<h1 className='font-display text-statement uppercase text-ink lg:col-span-7'>
 							<span className='block'>Thoughts from</span>
 							<span className='block text-primary'>the build.</span>

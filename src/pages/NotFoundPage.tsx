@@ -7,7 +7,7 @@ export default function NotFoundPage() {
 		<div id='top' className='min-h-screen bg-canvas text-ink'>
 			<Navbar />
 
-			<main className='mx-auto flex min-h-[85vh] w-full max-w-article flex-col justify-center px-6 pb-20 pt-28 text-center sm:pt-32'>
+			<main className='mx-auto flex min-h-[85vh] w-full max-w-article flex-col justify-center px-6 pb-16 pt-24 text-center sm:pb-20 sm:pt-28 lg:pt-32'>
 				<p className='text-caption-strong text-primary'>Page not found</p>
 				<p className='mt-4 font-hero-display text-hero-display text-ink'>
 					404

@@ -1,6 +1,12 @@
+import dns from "node:dns";
+import net from "node:net";
 import express from "express";
 import cors from "cors";
 import "dotenv/config";
+
+// Avoid Node's 250ms dual-stack connect timeout failing on IPv4 fallback when IPv6 is unreachable.
+dns.setDefaultResultOrder("ipv4first");
+net.setDefaultAutoSelectFamily(false);
 
 const app = express();
 const PORT = 3001;
@@ -11,7 +17,7 @@ app.get("/api/wakatime", async (_req, res) => {
 	try {
 		res.setHeader("Cache-Control", "public, max-age=60");
 
-		const oauthToken = process.env.WAKATIME_OAUTH_TOKEN;
+		const oauthToken = process.env.WAKATIME_OAUTH_TOKEN?.trim();
 
 		if (!oauthToken) {
 			res.setHeader("Cache-Control", "no-store");
@@ -32,7 +38,8 @@ app.get("/api/wakatime", async (_req, res) => {
 			res.setHeader("Cache-Control", "no-store");
 		}
 		return res.status(response.ok ? 200 : response.status).json(data);
-	} catch {
+	} catch (err) {
+		console.error("WakaTime API error:", err);
 		res.setHeader("Cache-Control", "no-store");
 		res.status(500).json({ error: "Server Error" });
 	}

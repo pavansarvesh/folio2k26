@@ -5,7 +5,7 @@ export function projectRole(tech: string[]) {
 	if (stack.includes("tensorflow") || stack.includes("artificial intelligence"))
 		return "Machine learning";
 	if (stack.includes("sockets") || stack.includes("c/c++")) return "Systems";
-	return "Full-stack";
+	return "Full Stack";
 }
 
 export function projectFocus(tech: string[]) {

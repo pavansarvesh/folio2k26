@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import ResumeVerifier from "../components/ResumeVerifier";
+import SectionJumpNav from "../components/SectionJumpNav";
 
 import SKILLS from "../data/skills";
 import { education } from "../data/education";
@@ -72,18 +73,18 @@ const ResumePage = () => {
 	return (
 		<div id='top' className='min-h-screen bg-canvas text-ink'>
 			<Navbar />
-			<main className='mx-auto w-full max-w-shell px-6 pb-20 pt-28 sm:pt-32 lg:px-12'>
+			<main className='mx-auto w-full max-w-shell px-6 pb-16 pt-24 sm:pb-20 sm:pt-28 lg:px-12 lg:pt-32'>
 				<header>
 					<div className='flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4'>
 						<p className='font-code text-fine-print uppercase tracking-wide text-ink-muted-48'>
 							Career <span className='px-2 text-primary'>/</span> Résumé
 						</p>
 						<p className='text-caption text-ink-muted-48'>
-							Full-stack engineering · Bengaluru, India
+							Full Stack engineering · Bengaluru, India
 						</p>
 					</div>
 
-					<div className='grid gap-10 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20'>
+					<div className='grid gap-8 py-10 sm:gap-10 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20'>
 						<div className='lg:col-span-7'>
 							<p className='text-caption-strong text-primary'>Profile / 01</p>
 							<h1 className='mt-3 font-display text-statement uppercase text-ink'>
@@ -91,7 +92,7 @@ const ResumePage = () => {
 								<span className='block text-primary'>the whole stack.</span>
 							</h1>
 							<p className='mt-6 max-w-copy text-body-base leading-relaxed text-ink-muted-80'>
-								I’m a full-stack engineer and Electronics and Computer
+								I’m a Full Stack engineer and Electronics and Computer
 								Engineering student at Amrita Vishwa Vidyapeetham. I work across
 								interfaces, APIs, data models, and on-chain systems to bring
 								complete products to life.
@@ -175,10 +176,7 @@ const ResumePage = () => {
 					</div>
 				</header>
 
-				<nav
-					className='flex flex-wrap gap-x-6 gap-y-3 py-6'
-					aria-label='Résumé sections'
-				>
+				<nav className='hidden flex-wrap gap-x-6 gap-y-3 py-6 lg:flex' aria-label='Résumé sections'>
 					<a
 						href='#experience'
 						className='text-caption text-ink-muted-80 hover:text-primary'
@@ -204,6 +202,17 @@ const ResumePage = () => {
 						04 <span className='ml-1'>Verification</span>
 					</a>
 				</nav>
+				<div className='lg:hidden'>
+					<SectionJumpNav
+						label='Résumé sections'
+						sections={[
+							{ id: "experience", label: "Experience" },
+							{ id: "education", label: "Education" },
+							{ id: "skills", label: "Skills" },
+							{ id: "verification", label: "Verification" },
+						]}
+					/>
+				</div>
 
 				<section
 					id='experience'

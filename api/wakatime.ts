@@ -11,7 +11,7 @@ export default async function handler(
 			"public, s-maxage=300, stale-while-revalidate=900"
 		);
 
-		const oauthToken = process.env.WAKATIME_OAUTH_TOKEN;
+		const oauthToken = process.env.WAKATIME_OAUTH_TOKEN?.trim();
 
 		if (!oauthToken) {
 			res.setHeader("Cache-Control", "no-store");

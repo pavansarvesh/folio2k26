@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import CaseEvidenceRow from "../components/CaseEvidenceRow";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+import SectionJumpNav from "../components/SectionJumpNav";
 import type { Project } from "../data/projects";
 import { projects } from "../data/projects";
 import { projectCaseNumber } from "../lib/projectMeta";
@@ -106,7 +107,7 @@ export default function ProjectsPage() {
 			<Navbar />
 
 			<main>
-				<header className='mx-auto w-full max-w-shell px-6 pt-28 sm:pt-32 lg:px-12'>
+				<header className='mx-auto w-full max-w-shell px-6 pt-24 sm:pt-28 lg:px-12 lg:pt-32'>
 					<div className='flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4'>
 						<p className='font-code text-fine-print uppercase tracking-wide text-ink-muted-48'>
 							Work <span className='px-2 text-primary'>/</span> Project index
@@ -116,7 +117,7 @@ export default function ProjectsPage() {
 						</p>
 					</div>
 
-					<div className='grid gap-8 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20'>
+					<div className='grid gap-6 py-10 sm:gap-8 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20'>
 						<h1 className='font-display text-statement uppercase text-ink lg:col-span-7'>
 							<span className='block'>Ideas, built</span>
 							<span className='block text-primary'>into systems.</span>
@@ -160,7 +161,7 @@ export default function ProjectsPage() {
 						</div>
 					</div>
 
-					<nav className='py-6' aria-label='Jump to a project'>
+					<nav className='hidden py-6 lg:block' aria-label='Jump to a project'>
 						<p className='mb-3 font-code text-fine-print uppercase tracking-wide text-ink-muted-48'>
 							Jump to a project
 						</p>
@@ -181,9 +182,19 @@ export default function ProjectsPage() {
 					</nav>
 				</header>
 
+				<div className='mx-auto w-full max-w-shell px-6 lg:hidden lg:px-12'>
+					<SectionJumpNav
+						label='Jump to a project'
+						sections={projects.map((project) => ({
+							id: project.slug,
+							label: project.title,
+						}))}
+					/>
+				</div>
+
 				<section
 					id='selected-work'
-					className='mx-auto w-full max-w-shell scroll-mt-24 px-6 pt-8 lg:px-12'
+					className='mx-auto w-full max-w-shell scroll-mt-24 px-6 pt-10 sm:pt-8 lg:px-12'
 				>
 					<div className='flex flex-col gap-3 border-t border-hairline pt-8 sm:flex-row sm:items-end sm:justify-between'>
 						<div>
@@ -246,7 +257,7 @@ export default function ProjectsPage() {
 								Have a good problem to solve?
 							</h2>
 							<p className='mt-3 max-w-copy text-body-base text-ink-muted-80'>
-								I’m open to full-stack engineering roles and thoughtful product
+								I’m open to Full Stack engineering roles and thoughtful product
 								work.
 							</p>
 						</div>

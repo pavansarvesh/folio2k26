@@ -12,11 +12,11 @@ const Hero = () => {
 	const ringRef = useRef<SVGCircleElement | null>(null);
 
 	const caseStudies = projects.length;
-	const liveDemos = projects.filter((project) => Boolean(project.links.demo))
-		.length;
+	const liveDemos = projects.filter((project) =>
+		Boolean(project.links.demo),
+	).length;
 	const ringOffset =
-		RING_CIRCUMFERENCE *
-		(1 - (caseStudies ? liveDemos / caseStudies : 0));
+		RING_CIRCUMFERENCE * (1 - (caseStudies ? liveDemos / caseStudies : 0));
 
 	useLayoutEffect(() => {
 		if (!rootRef.current) return;
@@ -53,19 +53,19 @@ const Hero = () => {
 			<div className='bg-canvas text-ink'>
 				<div className='mx-auto w-full max-w-shell px-6 pt-20 sm:pt-32 lg:px-12'>
 					<div className='hero-reveal flex flex-row flex-wrap justify-between gap-x-4 gap-y-2 border-b border-hairline pb-5 text-caption uppercase tracking-wide text-ink-muted-48 sm:items-center'>
-						<p>Full-stack developer</p>
+						<p>Full Stack developer</p>
 						<p>Bengaluru, IN</p>
 					</div>
 
 					<h1
 						aria-label='Pavan Sarvesh'
-						className='hero-reveal mt-10 font-display text-wordmark uppercase text-ink sm:mt-20'
+						className='hero-reveal mt-12 font-display text-wordmark uppercase text-ink sm:mt-20'
 					>
 						<span className='block sm:inline'>Pavan</span>{" "}
 						<span className='block sm:inline'>Sarvesh</span>
 					</h1>
 
-					<p className='hero-reveal mt-4 max-w-copy text-body-base leading-relaxed text-ink-muted-80 sm:mt-8 sm:text-caption sm:uppercase sm:tracking-wide'>
+					<p className='hero-reveal mt-6 max-w-copy text-body-base leading-relaxed text-ink-muted-80 sm:mt-8 sm:text-caption sm:uppercase sm:tracking-wide'>
 						I build and ship complete products, from interface to API to
 						infrastructure.
 					</p>
@@ -120,19 +120,19 @@ const Hero = () => {
 						</div>
 					</div> */}
 
-					<div className='grid gap-8 border-t border-hairline py-12 sm:py-36 lg:grid-cols-12'>
-						<h2 className='hero-reveal font-display text-statement uppercase text-ink lg:col-span-7'>
-							I build the whole product  not just the interface.
+					<div className='grid gap-8 border-t border-hairline py-14 sm:py-36 lg:grid-cols-12'>
+						<h2 className='hero-reveal font-display text-statement normal-case text-ink sm:uppercase lg:col-span-7'>
+							I build the whole productnot just the interface.
 						</h2>
 
 						<div className='hero-reveal lg:col-span-4 lg:col-start-9'>
 							<p className='text-body-base text-ink-muted-80'>
-								Full-stack engineer working across React, TypeScript, Node, Go,
+								Full Stack engineer working across React, TypeScript, Node, Go,
 								Python, and Solidity. I care about the path from interface to
-								data model to deployment  and the details that keep it running
+								data model to deployment and the details that keep it running
 								after launch.
 							</p>
-							<div className='mt-6 flex flex-wrap gap-x-6 gap-y-2'>
+							<div className='mt-8 flex flex-wrap gap-x-6 gap-y-3'>
 								<Link
 									to='/projects'
 									className='text-body-base text-primary transition-colors hover:text-primary-focus'

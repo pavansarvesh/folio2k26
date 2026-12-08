@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { blogs } from "../../.velite";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+import SectionJumpNav from "../components/SectionJumpNav";
 import TableOfContents from "../components/TableOfContents";
 import slugify from "../lib/slugify";
 import hljs from "highlight.js/lib/core";
@@ -108,7 +109,7 @@ const BlogPostPage = () => {
 		return (
 			<div id='top' className='min-h-screen bg-canvas text-ink'>
 				<Navbar />
-				<main className='mx-auto w-full max-w-shell px-6 pb-20 pt-28 sm:pt-32 lg:px-12'>
+				<main className='mx-auto w-full max-w-shell px-6 pb-16 pt-24 sm:pb-20 sm:pt-28 lg:px-12 lg:pt-32'>
 					<p className='font-code text-fine-print uppercase tracking-wide text-ink-muted-48'>
 						Writing <span className='px-2 text-primary'>/</span> Not found
 					</p>
@@ -140,7 +141,7 @@ const BlogPostPage = () => {
 			<Navbar />
 
 			<main>
-				<header className='mx-auto w-full max-w-shell px-6 pt-28 sm:pt-32 lg:px-12'>
+				<header className='mx-auto w-full max-w-shell px-6 pt-24 sm:pt-28 lg:px-12 lg:pt-32'>
 					<div className='flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4'>
 						<Link
 							to='/blogs'
@@ -183,6 +184,15 @@ const BlogPostPage = () => {
 						) : null}
 					</div>
 				</header>
+
+				{tocSections.length ? (
+					<div className='mx-auto w-full max-w-shell px-6 lg:hidden lg:px-12'>
+						<SectionJumpNav
+							sections={tocSections}
+							label='Article sections'
+						/>
+					</div>
+				) : null}
 
 				<section className='mx-auto w-full max-w-shell px-6 pb-20 lg:px-12'>
 					<div className='grid gap-10 border-t border-hairline pt-8 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-16'>

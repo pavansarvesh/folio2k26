@@ -62,7 +62,7 @@ export default function CodingStats() {
 	}
 
 	return (
-		<div>
+		<div className='min-w-0'>
 			<div className='flex items-baseline justify-between gap-4'>
 				<h4 className='text-body-strong text-ink'>Top languages</h4>
 				<span className='text-caption text-ink-muted-48'>

@@ -9,14 +9,14 @@ export default function Footer() {
 
 	return (
 		<footer className='bg-canvas-parchment text-ink-muted-80'>
-			<div className='mx-auto w-full max-w-shell px-6 py-16 lg:px-12'>
-				<div className='grid gap-10 sm:grid-cols-2 lg:grid-cols-4'>
-					<div className='lg:col-span-2'>
+			<div className='mx-auto w-full max-w-shell px-6 py-12 sm:py-16 lg:px-12'>
+				<div className='grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-10 lg:grid-cols-4'>
+					<div className='col-span-2 lg:col-span-2'>
 						<p className='text-tagline font-tagline text-ink'>
 							Pavan Sarvesh
 						</p>
 						<p className='mt-2 max-w-tight text-caption text-ink-muted-48'>
-							Full-stack engineer building complete products  interfaces, APIs,
+							Full Stack engineer building complete products  interfaces, APIs,
 							and secure on-chain logic.
 						</p>
 					</div>

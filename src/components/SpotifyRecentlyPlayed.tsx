@@ -68,8 +68,8 @@ export default function SpotifyRecentlyPlayed() {
 	}
 
 	return (
-		<div className='flex h-full flex-col gap-4'>
-			<div className='flex items-center gap-4'>
+		<div className='flex h-full min-w-0 flex-col gap-4'>
+			<div className='flex min-w-0 items-center gap-4'>
 				<img
 					src={track.image}
 					alt={track.name}

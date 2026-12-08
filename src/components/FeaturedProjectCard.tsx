@@ -93,7 +93,7 @@ export default function FeaturedProjectCard({ project, tone = 1 }: Props) {
 								{project.title}
 							</p>
 							<p className='mt-2 text-caption text-primary'>
-								Full-stack · Design · Deployment
+								Full Stack · Design · Deployment
 							</p>
 						</div>
 					</div>

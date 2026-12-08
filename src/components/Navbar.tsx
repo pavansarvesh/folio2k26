@@ -44,7 +44,7 @@ const Navbar = () => {
 						Pavan Sarvesh
 					</span>
 					<span className='hidden font-code text-fine-print uppercase tracking-wide text-ink-muted-48 sm:inline'>
-						/ Full-stack
+						/ Full Stack
 					</span>
 				</NavLink>
 
@@ -72,9 +72,7 @@ const Navbar = () => {
 
 			<div
 				id='site-menu'
-				className={
-					menuOpen ? "border-t border-hairline bg-canvas" : "hidden"
-				}
+				className={menuOpen ? "border-t border-hairline bg-canvas" : "hidden"}
 			>
 				<nav
 					aria-label='Main navigation'
