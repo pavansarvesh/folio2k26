@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 
+import F1CarBlueprint from "./F1CarBlueprint";
+
 const columnHeading = "text-caption-strong text-ink";
 const footerLink =
 	"text-dense-link text-ink-muted-80 transition-colors hover:text-primary";
@@ -87,7 +89,11 @@ export default function Footer() {
 					</div>
 				</div>
 
-				<div className='mt-12 flex flex-col gap-2 border-t border-hairline pt-6 text-fine-print text-ink-muted-48 sm:flex-row sm:items-center sm:justify-between'>
+				<div className='mt-8 flex justify-end'>
+					<F1CarBlueprint view='side' className='f1-side-blueprint' />
+				</div>
+
+				<div className='flex flex-col gap-2 border-t border-hairline pt-6 text-fine-print text-ink-muted-48 sm:flex-row sm:items-center sm:justify-between'>
 					<p>© {year} Pavan Sarvesh. All rights reserved.</p>
 					<p>Built with React, TypeScript and Vite.</p>
 				</div>

@@ -123,3 +123,55 @@
 .section-jump-nav::-webkit-scrollbar {
   display: none;
 }
+
+.hero-f1-blueprint {
+  display: none;
+}
+
+@media (min-width: 108rem) {
+  .hero-f1-blueprint {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 50vw;
+    display: flex;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+.hero-f1-blueprint-img {
+  position: absolute;
+  top: 53%;
+  left: 94%;
+  height: 45%;
+  width: auto;
+  max-width: none;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  opacity: 0.72;
+}
+
+:root[data-theme="dark"] .f1-blueprint-img {
+  filter: invert(1);
+}
+
+.f1-side-blueprint {
+  width: min(100%, var(--container-tight));
+  opacity: 0.72;
+  transform: translateY(var(--spacing-md));
+}
+
+@media (min-width: 40rem) {
+  .f1-side-blueprint {
+    width: min(100%, var(--container-md));
+  }
+}
+
+@media (min-width: 64rem) {
+  .f1-side-blueprint {
+    width: min(100%, var(--container-lg));
+  }
+}
