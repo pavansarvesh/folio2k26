@@ -1,4 +1,3 @@
-opencode -s ses_daf130e1cffe53Wb4ofOEdSRYj
 <div align="center">
   <!-- Optional: remove this line if you don't want a logo in the README -->
   <img src="public/logo.png" width="96" alt="Site logo" />
@@ -16,6 +15,7 @@ opencode -s ses_daf130e1cffe53Wb4ofOEdSRYj
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
+- [Adding a Blog Post](#adding-a-blog-post)
 - [Environment Variables](#environment-variables)
 - [Resume Verification](#resume-verification)
 - [API Endpoints](#api-endpoints)
@@ -53,6 +53,7 @@ This repo contains a React single-page application (SPA) with a small API layer 
   - `src/pages/`  route-level pages
   - `src/components/`  reusable UI components
   - `src/data/`  static content (projects/skills/experience/etc.)
+- `content/blog/`  blog posts written in Markdown
 - `api/`  Vercel serverless functions (deployed API)
 - `server/`  local Express server for API during development
 - `public/`  static assets (includes `logo.png` and `og.png`)
@@ -106,6 +107,74 @@ If the above doesn’t work on your machine, this alternative is equivalent:
 ```bash
 node --loader ts-node/esm server/index.ts
 ```
+
+## Adding a Blog Post
+
+Blog posts are Markdown files in `content/blog/`. Velite reads the files, generates
+the post data in `.velite/`, and the site exposes each post at
+`/blogs/<slug-from-the-title>`.
+
+1. Create a new Markdown file in `content/blog/`. Use a kebab-case filename for the
+   source file; the public URL is generated from the `title` in the frontmatter.
+2. Add the required frontmatter at the top of the file:
+
+```markdown
+---
+title: My New Blog Post
+date: 2026-12-09
+description: A short summary shown on the writing page and article header.
+tags: ["React", "TypeScript"]
+---
+
+## Introduction
+
+Write the article here using Markdown.
+
+## Next Section
+
+Use `##` or `###` headings to build the article table of contents.
+```
+
+The frontmatter fields are:
+
+- `title` (required): Article title and source of the URL slug.
+- `date` (required): Use `YYYY-MM-DD`.
+- `description` (optional): Summary shown in blog cards and article metadata.
+- `tags` (optional): Array of topic labels.
+- Markdown body (required): Use regular Markdown; supported code fences are syntax
+  highlighted on the article page.
+
+For example, a file with this title:
+
+```markdown
+title: How I Built a Portfolio
+```
+
+creates the route `/blogs/how-i-built-a-portfolio`.
+
+3. Start the content watcher in a terminal while writing:
+
+```bash
+pnpm dev:content
+```
+
+4. Start the site in another terminal:
+
+```bash
+pnpm dev
+```
+
+Open `/blogs` to see the post in the writing list, or open `/blogs/<slug>` for the
+full article.
+
+5. Before committing, verify the generated content and production build:
+
+```bash
+pnpm build
+```
+
+Commit the Markdown file. `.velite/blogs.json` is a generated build artifact and should
+not be edited manually.
 
 ## Environment Variables
 
