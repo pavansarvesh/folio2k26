@@ -95,7 +95,7 @@ I came away with a better understanding of prompting, AI-assisted workflows, and
 
 For me, the biggest takeaway is that **AI is most useful when I know what I'm trying to solve.**
 
-It can help me think, learn, and work faster—but the responsibility for understanding the result is still mine.
+It can help me think, learn, and work faster but the responsibility for understanding the result is still mine.
 
 ## My Certificate
 
