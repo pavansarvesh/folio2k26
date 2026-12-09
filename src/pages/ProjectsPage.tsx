@@ -214,11 +214,12 @@ export default function ProjectsPage() {
 					</div>
 
 					<div className='mt-8'>
-						{featuredProjects.map((project) => (
+						{featuredProjects.map((project, featuredIndex) => (
 							<CaseEvidenceRow
 								key={project.slug}
 								project={project}
 								index={projects.indexOf(project)}
+								layoutIndex={featuredIndex}
 							/>
 						))}
 					</div>

@@ -7,15 +7,17 @@ import CasePreview from "./CasePreview";
 type Props = {
 	project: Project;
 	index: number;
+	layoutIndex?: number;
 	hidePreviewOnMobile?: boolean;
 };
 
 export default function CaseEvidenceRow({
 	project,
 	index,
+	layoutIndex,
 	hidePreviewOnMobile = false,
 }: Props) {
-	const isEven = index % 2 === 0;
+	const isEven = (layoutIndex ?? index) % 2 === 0;
 	const demoHref = project.links.demo;
 	const showDemo = Boolean(demoHref && demoHref !== "/");
 	const mediaOrder = isEven ? "lg:order-1" : "lg:order-2";
