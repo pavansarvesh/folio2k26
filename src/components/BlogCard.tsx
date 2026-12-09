@@ -23,7 +23,7 @@ export default function BlogCard({ blog, featured = false }: Props) {
 	return (
 		<article
 			id={featured ? slug : undefined}
-			className='border-t border-hairline pt-5 sm:pt-6'
+			className='border-t border-hairline py-5 sm:pt-6'
 		>
 			<div className='flex flex-wrap items-center gap-x-3 gap-y-2 text-caption text-ink-muted-48'>
 				<time dateTime={blog.date}>{formatDate(blog.date)}</time>
@@ -45,11 +45,7 @@ export default function BlogCard({ blog, featured = false }: Props) {
 			</div>
 
 			<h2
-				className={`mt-4 text-ink ${
-					featured
-						? "font-display-md text-display-md sm:text-display-lg"
-						: "font-tagline text-tagline"
-				}`}
+				className='mt-4 font-display text-display-lg text-ink'
 			>
 				<Link
 					to={`/blogs/${slug}`}
