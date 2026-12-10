@@ -35,6 +35,12 @@
   body {
     overflow-x: hidden;
   }
+
+  p.text-body-base {
+    font-size: var(--text-caption);
+    line-height: var(--text-caption--line-height);
+    letter-spacing: var(--text-caption--letter-spacing);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

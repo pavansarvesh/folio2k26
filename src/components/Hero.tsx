@@ -60,13 +60,13 @@ const Hero = () => {
 					<div>
 						<h1
 							aria-label='Pavan Sarvesh'
-							className='hero-reveal mt-12 font-display text-wordmark uppercase text-ink sm:mt-20'
+							className='hero-reveal mt-8 font-display text-wordmark uppercase text-ink sm:mt-20'
 						>
-							<span className='block sm:inline'>Pavan</span>{" "}
-							<span className='block sm:inline'>Sarvesh</span>
+							<span className='inline'>Pavan</span>{" "}
+							<span className='inline'>Sarvesh</span>
 						</h1>
 
-						<p className='hero-reveal mt-6 max-w-copy text-body-base leading-relaxed text-ink-muted-80 sm:mt-8 sm:text-caption sm:uppercase sm:tracking-wide'>
+						<p className='hero-reveal mt-4 max-w-copy text-body-base uppercase tracking-wide text-ink-muted-80 sm:mt-8 sm:text-caption'>
 							I build and ship complete products, from interface to API to
 							infrastructure.
 						</p>
@@ -121,8 +121,8 @@ const Hero = () => {
 							</div>
 						</div> */}
 
-						<div className='grid gap-8 border-t border-hairline py-14 sm:py-36 lg:grid-cols-12'>
-							<h2 className='hero-reveal font-display text-statement normal-case text-ink sm:uppercase lg:col-span-7'>
+						<div className='grid gap-6 border-t border-hairline py-8 sm:gap-8 sm:py-36 lg:grid-cols-12'>
+							<h2 className='hero-reveal font-display text-statement uppercase text-ink lg:col-span-7'>
 								I build the whole product not just the interface.
 							</h2>
 

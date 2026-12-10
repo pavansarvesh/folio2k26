@@ -58,7 +58,6 @@ const HomePage = () => {
 									key={project.slug}
 									project={project}
 									index={index}
-									hidePreviewOnMobile
 								/>
 							))}
 						</div>

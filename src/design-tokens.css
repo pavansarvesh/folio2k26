@@ -173,6 +173,7 @@
 
 @media (max-width: 40rem) {
   :root {
+    --text-wordmark: clamp(2rem, 10vw, 2.75rem);
     --text-statement: clamp(1.5rem, 7vw, 1.75rem);
     --text-wordmark--line-height: 0.9;
     --text-statement--line-height: 1.08;

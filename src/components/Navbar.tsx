@@ -53,7 +53,7 @@ const Navbar = () => {
 
 					<NavLink
 						to='/resume'
-						className='hidden rounded-pill bg-primary px-4 py-2 text-caption-strong text-on-primary transition-colors hover:bg-primary-focus active:scale-95 sm:inline-flex'
+						className='inline-flex rounded-pill bg-primary px-2.5 py-1.5 text-fine-print text-on-primary transition-colors hover:bg-primary-focus active:scale-95 sm:px-4 sm:py-2 sm:text-caption-strong'
 					>
 						Résumé
 					</NavLink>
